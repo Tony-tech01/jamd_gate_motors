@@ -1,0 +1,216 @@
+
+{% extends "core/main.html" %}
+{% load static %}
+
+{% block title %}
+Home | JAM D Gate Motors
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'core/css/home.css' %}">
+{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            AUTOMATED GATE SOLUTIONS
+        </span>
+
+        <h1>
+            Secure. Reliable.
+            <span>Smart.</span>
+        </h1>
+
+        <p>
+            Centurion gate motors and automated gate
+            solutions for homes, businesses and industries.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/contact/#quote" class="btn-primary">
+                Request a Quote
+                <span>→</span>
+            </a>
+
+            <a href="https://wa.me/254717340000"
+               class="btn-outline"
+               target="_blank"
+               rel="noopener noreferrer">
+                WhatsApp Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section" id="services">
+
+    <div class="section-header">
+        <span class="section-tag">WHAT WE DO</span>
+
+        <h2>Our Services</h2>
+
+        <p>
+            Discover our automated gate solutions.
+        </p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">01</div>
+            <h3>Gate Automation</h3>
+            <p>
+                Automated gate solutions for convenient
+                and controlled property access.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">02</div>
+            <h3>Professional Installation</h3>
+            <p>
+                Professional installation of automated
+                gate systems.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">03</div>
+            <h3>Smart Control</h3>
+            <p>
+                Explore smart control options for
+                automated gate access.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">04</div>
+            <h3>Service & Support</h3>
+            <p>
+                Contact JAM D for information about
+                service and support.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="section-action">
+        <a href="/services/" class="btn-primary">
+            Explore Our Services →
+        </a>
+    </div>
+
+</section>
+
+
+<!-- EQUIPMENT SECTION -->
+<section class="equipment-section" id="equipment">
+
+    <div class="equipment-content">
+
+        <span class="section-tag">Centurion Gate Motors</span>
+
+        <h2>
+            Discover
+            <span>Centurion Gate Motors</span>
+        </h2>
+
+        <p>
+            Explore Centurion gate motors featured by
+            JAM D Gate Motors. Get in touch to enquire
+            about available devices and suitable solutions.
+        </p>
+
+        <a href="/equipment/" class="btn-primary">
+            Explore Equipment →
+        </a>
+
+    </div>
+
+    <div class="equipment-visual">
+        <div class="equipment-label">
+            CENTURION
+            <span>GATE AUTOMATION</span>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- OUR WORK SECTION -->
+<section class="work-section" id="work">
+
+    <div class="section-header">
+        <span class="section-tag">OUR WORK</span>
+
+        <h2>See Gate Automation in Action</h2>
+
+        <p>
+            Explore installation photographs and videos
+            showcasing the work of JAM D Gate Motors.
+        </p>
+    </div>
+
+    <div class="work-placeholder">
+        <div>
+            <span class="play-icon">▶</span>
+            <h3>Installation Gallery</h3>
+            <p>
+                Installation photographs and demonstration
+                videos will be featured here.
+            </p>
+        </div>
+    </div>
+
+    <div class="section-action">
+        <a href="/projects/" class="btn-primary">
+            Explore Our Work →
+        </a>
+    </div>
+
+</section>
+
+
+<!-- CONTACT CTA -->
+<section class="contact-cta" id="contact">
+
+    <span class="section-tag">GET IN TOUCH</span>
+
+    <h2>
+        Ready to Automate
+        Your Gate?
+    </h2>
+
+    <p>
+        Contact JAM D Gate Motors to discuss your
+        automated gate requirements.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="/contact/#quote" class="btn-primary">
+            Request a Quote
+        </a>
+
+        <a href="tel:+254717340000" class="btn-outline">
+            Call 0717340000
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

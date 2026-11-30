@@ -1,0 +1,47 @@
+{% load static %}
+
+<nav class="navbar" id="siteNavbar">
+    <div class="nav-container">
+
+        <a href="{% url 'home' %}" class="brand">
+          <img 
+            src="{% static 'core/images/fav_icon1.png' %}" 
+            alt="JAM D GATE MOTORS Logo"
+            class="brand-logo">
+            
+            <span class="brand-text">
+                <span class="brand-main">JAM D</span>
+                <span class="brand-sub">GATE MOTORS</span>
+            </span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+
+            <a href="{% url 'home' %}#services"
+               class="nav-link">Services</a>
+
+            <a href="{% url 'home' %}#equipment"
+               class="nav-link">Equipment</a>
+
+            <a href="{% url 'home' %}#work"
+               class="nav-link">Our Work</a>
+
+            <a href="{% url 'home' %}#contact"
+               class="nav-contact">Contact Us</a>
+
+        </div>
+    </div>
+</nav>

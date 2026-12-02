@@ -534,3 +534,108 @@ body {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* Keep the featured equipment section within the site's navy theme */
+.equipment-showcase {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.equipment-showcase__heading h2 {
+    color: var(--white);
+}
+
+.equipment-showcase__heading p {
+    color: var(--muted);
+}
+
+.equipment-showcase__all,
+.featured-equipment__category {
+    color: var(--blue-light);
+}
+
+.equipment-carousel {
+    border-color: #2b415e;
+    background: var(--navy-light);
+}
+
+.featured-equipment {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.featured-equipment__image {
+    min-width: 0;
+    min-height: 22rem;
+    background: #edf2ef;
+}
+
+.featured-equipment__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 26rem;
+    object-fit: contain;
+}
+
+.featured-equipment__content {
+    min-width: 0;
+    color: var(--white);
+}
+
+.featured-equipment__content h3 {
+    color: var(--white);
+}
+
+.featured-equipment__content p {
+    color: #d1dbea;
+}
+
+.featured-equipment__content .btn-primary {
+    background: var(--blue);
+}
+
+.featured-equipment__content .btn-primary:hover {
+    background: var(--blue-light);
+}
+
+.equipment-carousel .carousel-control-prev,
+.equipment-carousel .carousel-control-next {
+    background: var(--blue);
+}
+
+@media (max-width: 760px) {
+    .featured-equipment {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: start;
+    }
+
+    .featured-equipment__image {
+        grid-column: 1;
+        grid-row: 1;
+        position: relative;
+        width: 100%;
+        height: clamp(14rem, 58vw, 21rem);
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .featured-equipment__image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .featured-equipment__content {
+        grid-column: 1;
+        grid-row: 2;
+        position: static;
+        min-height: 0;
+        padding: 1.5rem 1.25rem 4rem;
+    }
+}

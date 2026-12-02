@@ -1,0 +1,132 @@
+{% extends "core/main.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/products.css' %}">
+{% endblock %}
+
+{% block title %}Equipment | JAM D Gate Motors{% endblock %}
+{% block body_class %}product-catalog-page{% endblock %}
+
+{% block content %}
+<main class="container py-5 products-page" id="equipment-products">
+    <nav class="site-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li>
+                <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                <span aria-current="page">Equipment</span>
+            </li>
+        </ol>
+    </nav>
+
+    <header class="equipment-page-heading">
+        <span class="section-tag">JAM D PRODUCT RANGE</span>
+        <h1>Equipment</h1>
+        <p>Browse products and enquire about purchasing or installation.</p>
+    </header>
+
+    <nav class="equipment-filters" aria-label="Filter equipment by category">
+        <a
+            href="{% url 'equipment' %}#equipment-products"
+            class="{% if not selected_category %}is-selected{% endif %}"
+            {% if not selected_category %}aria-current="true"{% endif %}
+        >
+            All equipment
+        </a>
+
+        {% for value, label in category_choices %}
+            <a
+                href="{% url 'equipment' %}?category={{ value|urlencode }}#equipment-products"
+                class="{% if selected_category == value %}is-selected{% endif %}"
+                {% if selected_category == value %}aria-current="true"{% endif %}
+            >
+                {{ label }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    {% if products %}
+        <div class="equipment-grid">
+            {% for product in products %}
+                <article class="equipment-card" id="product-{{ product.slug }}">
+                    <div class="equipment-card__image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <span>Image coming soon</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="equipment-card__content">
+                        <span class="equipment-card__category">
+                            {{ product.get_category_display }}
+                        </span>
+                        <h2>{{ product.name }}</h2>
+
+                        {% if product.description %}
+                            <p class="equipment-card__description">
+                                {{ product.description }}
+                            </p>
+                        {% endif %}
+
+                        {% with specifications=product.specifications.all %}
+                            {% if specifications %}
+                                <details class="equipment-specifications">
+                                    <summary>Technical specifications</summary>
+                                    <dl>
+                                        {% for spec in specifications %}
+                                            <div class="equipment-specifications__row">
+                                                <dt>{{ spec.name }}</dt>
+                                                <dd>
+                                                    {{ spec.value|linebreaksbr }}
+                                                    {% if spec.notes %}
+                                                        <small>{{ spec.notes|linebreaksbr }}</small>
+                                                    {% endif %}
+                                                    {% if spec.source_url %}
+                                                        <a
+                                                            href="{{ spec.source_url }}"
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >
+                                                            Source
+                                                        </a>
+                                                    {% endif %}
+                                                </dd>
+                                            </div>
+                                        {% endfor %}
+                                    </dl>
+                                </details>
+                            {% endif %}
+                        {% endwith %}
+
+                        <div class="equipment-card__actions">
+                            <a
+                                class="equipment-action equipment-action--whatsapp"
+                                href="https://wa.me/254717340000?text=Hello%20JAM%20D%2C%20I%27m%20interested%20in%20{{ product.name|urlencode }}.%20Please%20share%20purchase%20and%20installation%20details."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Enquire on WhatsApp
+                            </a>
+
+                            {% if contact_email %}
+                                <a
+                                    class="equipment-action equipment-action--email"
+                                    href="mailto:{{ contact_email }}?subject={{ product.name|urlencode }}%20enquiry"
+                                >
+                                    Enquire by email
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="equipment-empty">
+            No equipment is listed in this category yet.
+        </p>
+    {% endif %}
+</main>
+{% endblock %}

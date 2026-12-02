@@ -1,0 +1,101 @@
+{% extends "core/main.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/products.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'core/js/breadcrumb.js' %}" defer></script>
+{% endblock %}
+
+{% block title %}{{ product.name }} | JAM D Gate Motors{% endblock %}
+{% block body_class %}product-detail-page{% endblock %}
+
+{% block content %}
+<main class="container py-5 product-detail">
+    <nav class="site-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li>
+                <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                <a href="{% url 'equipment' %}">Equipment</a>
+            </li>
+            <li>
+                <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                <span aria-current="page">{{ product.name }}</span>
+            </li>
+        </ol>
+    </nav>
+
+    <h1>{{ product.name }}</h1>
+
+    {% if product.image %}
+        <img
+            src="{{ product.image.url }}"
+            class="img-fluid rounded my-3"
+            alt="{{ product.name }}"
+        >
+    {% else %}
+    <div class="product-image-placeholder">
+        Image coming soon
+    </div>
+{% endif %}
+
+    {% if product.description %}
+        <div class="my-3">
+            {{ product.description|linebreaks }}
+        </div>
+    {% endif %}
+
+    <section aria-labelledby="specifications-heading">
+        <h2 id="specifications-heading" class="h3 mt-5">
+            Technical Specifications
+        </h2>
+
+        {% with specifications=product.specifications.all %}
+            {% if specifications %}
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col">Specification</th>
+                                <th scope="col">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for spec in specifications %}
+                                <tr>
+                                    <th scope="row">{{ spec.name }}</th>
+                                    <td>
+                                        {{ spec.value|linebreaksbr }}
+
+                                        {% if spec.notes %}
+                                            <small class="d-block text-muted mt-1">
+                                                {{ spec.notes|linebreaksbr }}
+                                            </small>
+                                        {% endif %}
+
+                                        {% if spec.source_url %}
+                                            <a
+                                                href="{{ spec.source_url }}"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="small d-inline-block mt-1"
+                                            >
+                                                Source
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>Specifications for this motor will be added soon.</p>
+            {% endif %}
+        {% endwith %}
+    </section>
+</main>
+{% endblock %}

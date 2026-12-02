@@ -1,3 +1,51 @@
-from django.contrib import admin
+﻿from django.contrib import admin
 
-# Register your models here.
+from .models import Product, ProductSpecification, Service, ServiceRequest
+
+
+class ProductSpecificationInline(admin.TabularInline):
+    model = ProductSpecification
+    extra = 1
+    fields = ("display_order", "name", "value", "source_url", "notes")
+    ordering = ("display_order", "id")
+
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ("name", "category", "slug", "featured", "is_active", "created_at")
+    list_filter = ("category", "featured", "is_active", "created_at")
+    search_fields = ("name", "description")
+    readonly_fields = ("slug", "created_at", "updated_at")
+    inlines = (ProductSpecificationInline,)
+
+
+@admin.register(ProductSpecification)
+class ProductSpecificationAdmin(admin.ModelAdmin):
+    list_display = ("name", "product", "display_order")
+    list_filter = ("product",)
+    search_fields = ("name", "value", "product__name")
+    ordering = ("product__name", "display_order", "id")
+
+
+@admin.register(Service)
+class ServiceAdmin(admin.ModelAdmin):
+    list_display = ("title", "slug", "featured", "is_active", "created_at")
+    list_filter = ("featured", "is_active", "created_at")
+    search_fields = ("title", "description")
+    readonly_fields = ("slug", "created_at", "updated_at")
+
+
+@admin.register(ServiceRequest)
+class ServiceRequestAdmin(admin.ModelAdmin):
+    list_display = (
+        "customer_name",
+        "phone",
+        "service",
+        "location",
+        "status",
+        "created_at",
+    )
+    list_filter = ("status", "service", "created_at")
+    search_fields = ("customer_name", "phone", "location", "description")
+    readonly_fields = ("created_at", "updated_at")
+    date_hierarchy = "created_at"

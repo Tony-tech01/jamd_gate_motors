@@ -9,6 +9,7 @@ Home | JAM D Gate Motors
 {% block extra_css %}
 <link rel="stylesheet"
       href="{% static 'core/css/home.css' %}">
+      <link rel="stylesheet" href="{% static 'core/css/products.css' %}">
 {% endblock %}
 {% block body_class %}home-page{% endblock %}
 {% block content %}
@@ -117,37 +118,102 @@ Home | JAM D Gate Motors
 
 
 <!-- EQUIPMENT SECTION -->
-<section class="equipment-section" id="equipment">
 
-    <div class="equipment-content">
-
-        <span class="section-tag">Centurion Gate Motors</span>
-
-        <h2>
-            Discover
-            <span>Centurion Gate Motors</span>
-        </h2>
-
-        <p>
-            Explore Centurion gate motors featured by
-            JAM D Gate Motors. Get in touch to enquire
-            about available devices and suitable solutions.
-        </p>
-
-        <a href="/equipment/" class="btn-primary">
-            Explore Equipment →
-        </a>
-
-    </div>
-
-    <div class="equipment-visual">
-        <div class="equipment-label">
-            CENTURION
-            <span>GATE AUTOMATION</span>
+<!-- EQUIPMENT SECTION -->
+<section class="equipment-showcase" id="equipment">
+    <div class="equipment-showcase__heading">
+        <div>
+            <span class="section-tag">EQUIPMENT & PRODUCTS</span>
+            <h2>Explore JAM D equipment</h2>
+            <p>
+                Browse gate motors, electric-fencing equipment, and other
+                products available from JAM D.
+            </p>
         </div>
+
+        <a href="{% url 'equipment' %}" class="equipment-showcase__all">
+            Explore all equipment <span aria-hidden="true">→</span>
+        </a>
     </div>
 
+    {% if featured_products %}
+        <div
+            id="featuredEquipmentCarousel"
+            class="carousel slide equipment-carousel"
+            data-bs-ride="carousel"
+            data-bs-interval="6000"
+            data-bs-pause="hover"
+        >
+            <div class="carousel-indicators">
+                {% for product in featured_products %}
+                    <button
+                        type="button"
+                        data-bs-target="#featuredEquipmentCarousel"
+                        data-bs-slide-to="{{ forloop.counter0 }}"
+                        {% if forloop.first %}class="active" aria-current="true"{% endif %}
+                        aria-label="Show {{ product.name }}"
+                    ></button>
+                {% endfor %}
+            </div>
+
+            <div class="carousel-inner">
+                {% for product in featured_products %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <article class="featured-equipment">
+                            <div class="featured-equipment__image">
+                                {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                {% else %}
+                                    <span>Image coming soon</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="featured-equipment__content">
+                                <span class="featured-equipment__category">
+                                    {{ product.get_category_display }}
+                                </span>
+                                <h3>{{ product.name }}</h3>
+                                <p>{{ product.description|truncatewords:32 }}</p>
+                                <a
+                                    href="{% url 'equipment' %}#product-{{ product.slug }}"
+                                    class="btn-primary"
+                                >
+                                    View equipment <span aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if featured_products|length > 1 %}
+                <button
+                    class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#featuredEquipmentCarousel"
+                    data-bs-slide="prev"
+                    aria-label="Previous featured equipment"
+                >
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button
+                    class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#featuredEquipmentCarousel"
+                    data-bs-slide="next"
+                    aria-label="Next featured equipment"
+                >
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            {% endif %}
+        </div>
+    {% else %}
+        <p class="equipment-showcase__empty">
+            Featured equipment will appear here soon.
+        </p>
+    {% endif %}
 </section>
+
 
 
 <!-- OUR WORK SECTION -->

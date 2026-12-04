@@ -1,0 +1,80 @@
+{% extends "core/main.html" %}
+{% load static %}
+
+{% block title %}Services | JAM D Gate Motors{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="services-page">
+    <div class="container">
+
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Services</span>
+        </nav>
+        <div class="services-page-header">
+           
+            <h1>Our Services</h1>
+            <p>
+                Explore the gate automation and security services
+                offered by JAM D Gate Motors.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            {% for service in services %}
+
+                <a href="{% url 'service_detail' service.slug %}"
+                   class="service-card">
+
+                    {% if service.image %}
+                        <div class="service-card-image">
+                            <img src="{{ service.image.url }}"
+                                 alt="{{ service.title }}">
+                        </div>
+                    {% endif %}
+
+                    <div class="service-card-content">
+
+                        <span class="service-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <h2>{{ service.title }}</h2>
+
+                        <p>
+                            {{ service.description|truncatewords:22 }}
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service &rarr;
+                        </span>
+
+                    </div>
+                </a>
+
+            {% empty %}
+
+                <div class="empty-services">
+                    <h3>Services Coming Soon</h3>
+                    <p>
+                        Our service catalogue is being updated.
+                        Please contact us for assistance.
+                    </p>
+                    <a href="tel:0717340000" class="btn-primary">
+                        Contact Us
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

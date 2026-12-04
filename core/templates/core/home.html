@@ -42,7 +42,7 @@ Home | JAM D Gate Motors
                 <span>→</span>
             </a>
 
-            <a href="https://wa.me/254717340000"
+            <a href="https://wa.me/+254114229942"
                class="btn-outline"
                target="_blank"
                rel="noopener noreferrer">
@@ -59,65 +59,67 @@ Home | JAM D Gate Motors
 <section class="services-section" id="services">
 
     <div class="section-header">
-        <span class="section-tag">WHAT WE DO</span>
-
         <h2>Our Services</h2>
-
         <p>
-            Discover our automated gate solutions.
+            Reliable gate automation and security services
+            from installation to ongoing maintenance.
         </p>
     </div>
 
     <div class="services-grid">
 
-        <div class="service-card">
-            <div class="service-icon">01</div>
-            <h3>Gate Automation</h3>
-            <p>
-                Automated gate solutions for convenient
-                and controlled property access.
-            </p>
-        </div>
+        {% for service in featured_services %}
 
-        <div class="service-card">
-            <div class="service-icon">02</div>
-            <h3>Professional Installation</h3>
-            <p>
-                Professional installation of automated
-                gate systems.
-            </p>
-        </div>
+            <a href="{% url 'service_detail' service.slug %}"
+               class="service-card">
 
-        <div class="service-card">
-            <div class="service-icon">03</div>
-            <h3>Smart Control</h3>
-            <p>
-                Explore smart control options for
-                automated gate access.
-            </p>
-        </div>
+                {% if service.image %}
+                    <div class="service-card-image">
+                        <img src="{{ service.image.url }}"
+                             alt="{{ service.title }}">
+                    </div>
+                {% endif %}
 
-        <div class="service-card">
-            <div class="service-icon">04</div>
-            <h3>Service & Support</h3>
+                <div class="service-card-content">
+
+                    <span class="service-number">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+
+                    <h3>{{ service.title }}</h3>
+
+                    <p>
+                        {{ service.description|truncatewords:18 }}
+                    </p>
+
+                    <span class="service-link">
+                        Learn More &rarr;
+                    </span>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
             <p>
-                Contact JAM D for information about
-                service and support.
+                Our services are being updated.
+                Contact us to learn more.
             </p>
-        </div>
+
+        {% endfor %}
 
     </div>
 
     <div class="section-action">
-        <a href="/services/" class="btn-primary">
-            Explore Our Services →
+
+        <a href="{% url 'services' %}" class="btn-primary">
+            Explore All Services &rarr;
         </a>
+
     </div>
 
 </section>
-
-
-<!-- EQUIPMENT SECTION -->
 
 <!-- EQUIPMENT SECTION -->
 <section class="equipment-showcase" id="equipment">

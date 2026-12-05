@@ -1,6 +1,6 @@
 ﻿from django.contrib import admin
 
-from .models import Product, ProductSpecification, Service, ServiceRequest
+from .models import Product, ProductSpecification, Service, ServiceRequest, Enquiry
 
 
 class ProductSpecificationInline(admin.TabularInline):
@@ -42,6 +42,8 @@ class ServiceRequestAdmin(admin.ModelAdmin):
         "phone",
         "service",
         "location",
+        "product",
+        "location",
         "status",
         "created_at",
     )
@@ -49,3 +51,37 @@ class ServiceRequestAdmin(admin.ModelAdmin):
     search_fields = ("customer_name", "phone", "location", "description")
     readonly_fields = ("created_at", "updated_at")
     date_hierarchy = "created_at"
+    list_editable = ("status",)
+
+@admin.register(Enquiry)
+class EnquiryAdmin(admin.ModelAdmin):
+    list_display = (
+        "customer_name",
+        "phone",
+        "enquiry_type",
+        "product",
+        "service",
+        "status",
+        "created_at",
+    )
+
+    list_filter = (
+        "enquiry_type",
+        "status",
+        "created_at",
+    )
+
+    search_fields = (
+        "customer_name",
+        "phone",
+        "email",
+        "message",
+    )
+
+    readonly_fields = (
+        "created_at",
+        "updated_at",
+    )
+
+    date_hierarchy = "created_at"
+    list_editable = ("status",)

@@ -6,11 +6,6 @@
 Home | JAM D Gate Motors
 {% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet"
-      href="{% static 'core/css/home.css' %}">
-      <link rel="stylesheet" href="{% static 'core/css/products.css' %}">
-{% endblock %}
 {% block body_class %}home-page{% endblock %}
 {% block content %}
 
@@ -37,7 +32,7 @@ Home | JAM D Gate Motors
 
         <div class="hero-buttons">
 
-            <a href="/contact/#quote" class="btn-primary">
+            <a href="{% url 'enquiry' %}" class="btn-primary">
                 Request a Quote
                 <span>→</span>
             </a>
@@ -56,70 +51,71 @@ Home | JAM D Gate Motors
 </section>
 
 <!-- SERVICES SECTION -->
+
+<!-- SERVICES SECTION -->
 <section class="services-section" id="services">
 
-    <div class="section-header">
-        <h2>Our Services</h2>
-        <p>
-            Reliable gate automation and security services
-            from installation to ongoing maintenance.
-        </p>
-    </div>
+    <div class="container">
 
-    <div class="services-grid">
-
-        {% for service in featured_services %}
-
-            <a href="{% url 'service_detail' service.slug %}"
-               class="service-card">
-
-                {% if service.image %}
-                    <div class="service-card-image">
-                        <img src="{{ service.image.url }}"
-                             alt="{{ service.title }}">
-                    </div>
-                {% endif %}
-
-                <div class="service-card-content">
-
-                    <span class="service-number">
-                        {{ forloop.counter|stringformat:"02d" }}
-                    </span>
-
-                    <h3>{{ service.title }}</h3>
-
-                    <p>
-                        {{ service.description|truncatewords:18 }}
-                    </p>
-
-                    <span class="service-link">
-                        Learn More &rarr;
-                    </span>
-
-                </div>
-
-            </a>
-
-        {% empty %}
+        <div class="section-header">
+            
+            <h2>Our Services</h2>
 
             <p>
-                Our services are being updated.
-                Contact us to learn more.
+                Reliable gate automation and security services
+                from installation to ongoing maintenance.
             </p>
+        </div>
 
-        {% endfor %}
+        <div class="services-grid">
 
-    </div>
+            {% for service in featured_services %}
 
-    <div class="section-action">
+                <a href="{% url 'service_detail' service.slug %}"
+                   class="service-card">
 
-        <a href="{% url 'services' %}" class="btn-primary">
-            Explore All Services &rarr;
-        </a>
+                    {% if service.image %}
+                        <div class="service-card-image">
+                            <img src="{{ service.image.url }}"
+                                 alt="{{ service.title }}">
+                        </div>
+                    {% endif %}
+
+                    <div class="service-card-content">
+
+                        <span class="service-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <h3>{{ service.title }}</h3>
+
+                        <p>
+                            {{ service.description|truncatewords:12 }}
+                        </p>
+
+                        <span class="service-link">
+                            Learn More &rarr;
+                        </span>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <p class="services-empty">
+                    Our services are being updated.
+                    Contact us to learn more.
+                </p>
+
+            {% endfor %}
+
+        </div>
 
     </div>
 
 </section>
+
 
 <!-- EQUIPMENT SECTION -->
 <section class="equipment-showcase" id="equipment">

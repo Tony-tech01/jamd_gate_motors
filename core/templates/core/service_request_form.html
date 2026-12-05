@@ -1,0 +1,119 @@
+
+{% extends "core/main.html" %}
+{% load static %}
+{% block title %}Request a Service | JAM D Gate Motors{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/serviceRequest.css' %}">  
+{% endblock %}
+
+{% block content %}
+<main class="form-page">
+    <div class="container">
+
+        <div class="form-wrapper">
+
+            <div class="form-heading">
+                <h1>Request a Service</h1>
+                <p>
+                    Need installation, repairs or maintenance?
+                    Tell us what you need and where the work is required.
+                </p>
+            </div>
+
+            <div class="form-content">
+
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                <p class="mb-0">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label for="{{ form.customer_name.id_for_label }}" class="form-label">
+                                Full Name *
+                            </label>
+                            {{ form.customer_name }}
+                            {% for error in form.customer_name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="{{ form.phone.id_for_label }}" class="form-label">
+                                Phone Number *
+                            </label>
+                            {{ form.phone }}
+                            {% for error in form.phone.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="{{ form.service.id_for_label }}" class="form-label">
+                                Service Required *
+                            </label>
+                            {{ form.service }}
+                            {% for error in form.service.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="{{ form.product.id_for_label }}" class="form-label">
+                                Related Equipment (Optional)
+                            </label>
+                            {{ form.product }}
+                            {% for error in form.product.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-12">
+                            <label for="{{ form.location.id_for_label }}" class="form-label">
+                                Installation / Service Location *
+                            </label>
+                            {{ form.location }}
+                            {% for error in form.location.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-12">
+                            <label for="{{ form.description.id_for_label }}" class="form-label">
+                                Describe the Work Required *
+                            </label>
+                            {{ form.description }}
+                            {% for error in form.description.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="submit-btn">
+                                Submit Service Request
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+
+                            <p class="form-note">
+                                Fields marked with * are required.
+                                Our team will contact you to discuss your request.
+                            </p>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+{% endblock %}

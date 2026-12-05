@@ -1,16 +1,16 @@
 
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 from django.conf import settings
+from django.contrib import messages
 
-from .models import Product, Service
-
+from .models import Product, Service, Enquiry, ServiceRequest
+from .forms import EnquiryForm, ServiceRequestForm
 
 def home(request):
     active_products = Product.objects.filter(is_active=True)
     featured_services = Service.objects.filter(
-        is_active=True,
-        featured=True
-    )[:4]
+        is_active=True        
+    )
     context = {
         "total_products": active_products.count(),
         "total_services": Service.objects.filter(is_active=True).count(),
@@ -87,3 +87,43 @@ def service_detail(request, slug):
         "core/service_detail.html",
         {"service": service}
     )
+
+def enquiry_create(request):
+    if request.method == "POST":
+        form = EnquiryForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Your enquiry has been submitted successfully. "
+                "Our team will contact you."
+            )
+            return redirect("enquiry")
+
+    else:
+        form = EnquiryForm()
+
+    return render(request, "core/enquiry_form.html", {
+        "form": form,
+    })
+
+def service_request_create(request):
+    if request.method == "POST":
+        form = ServiceRequestForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Your service request has been submitted successfully. "
+                "Our team will contact you."
+            )
+            return redirect("service_request")
+
+    else:
+        form = ServiceRequestForm()
+
+    return render(request, "core/service_request_form.html", {
+        "form": form,
+    })

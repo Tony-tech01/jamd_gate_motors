@@ -1,8 +1,10 @@
+
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
+    min-height: 60px;
     z-index: 1000;
 
     background: #101c30;
@@ -12,7 +14,7 @@
                 box-shadow 0.3s ease;
 }
 
-/* Transparent navbar on the homepage */
+/* Transparent navbar on homepage */
 .home-page .navbar {
     background: rgba(16, 28, 48, 0.25);
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
@@ -30,7 +32,7 @@
 .nav-container {
     width: 84%;
     max-width: 1400px;
-    min-height: 82px;
+    min-height: 60px;
     margin: 0 auto;
 
     display: flex;
@@ -41,18 +43,15 @@
 /* Brand */
 .brand {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-
+    gap: 10px;
     text-decoration: none;
     flex-shrink: 0;
 }
 
 .brand-logo {
-    width: 62px;
-    height: 62px;
+    width: 38px;
+    height: 38px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -61,34 +60,34 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    line-height: 1.1;
+    line-height: 1.05;
 }
 
 .brand-main {
     color: #ffffff;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .brand-sub {
     color: #60a5fa;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 /* Desktop navigation */
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 26px;
 }
 
 .nav-link {
     color: #ffffff;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     transition: color 0.2s ease;
 }
@@ -100,10 +99,10 @@
 .nav-contact {
     background: #0879d1;
     color: #ffffff;
-    padding: 12px 22px;
+    padding: 9px 17px;
     border-radius: 5px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     transition: background 0.2s ease;
 }
@@ -112,7 +111,7 @@
     background: #1594ff;
 }
 
-/* Hamburger button */
+/* Hamburger */
 .menu-toggle {
     display: none;
     background: transparent;
@@ -123,7 +122,7 @@
 
 .menu-toggle span {
     display: block;
-    width: 25px;
+    width: 24px;
     height: 2px;
     margin: 5px 0;
     background: #ffffff;
@@ -132,38 +131,36 @@
 
 /* Mobile navigation */
 @media (max-width: 850px) {
-    .brand-logo {
-        width: 48px;
-        height: 48px;
-    }
-
-    .brand-main {
-        font-size: 21px;
-    }
-
-    .band-sub {
-        font-size: 9px;
-    }
-
-    .hero {
-        padding-top: 75px;
+    .navbar {
+        position: relative;
+        min-height: 60px;
     }
 
     .nav-container {
-        min-height: 74px;
+        width: 90%;
+        min-height: 60px;
         flex-wrap: wrap;
+    }
+
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand-main {
+        font-size: 19px;
+    }
+
+    .brand-sub {
+        font-size: 8px;
     }
 
     .menu-toggle {
         display: block;
     }
 
-     .navbar {
-        position: relative;
-    }
-
     .nav-links {
-        position: static;
+        flex-basis: 100%;
         width: 100%;
 
         display: flex;
@@ -175,7 +172,7 @@
         opacity: 0;
         visibility: hidden;
 
-        padding: 0 22px;
+        padding: 0 15px;
 
         transition: max-height 0.35s ease,
                     padding 0.35s ease,
@@ -186,15 +183,11 @@
         max-height: 420px;
         opacity: 1;
         visibility: visible;
-        padding: 14px 22px 22px;
-    }
-
-    .nav-links {
-        flex-basis: 100%;
+        padding: 12px 15px 18px;
     }
 
     .nav-link {
-        padding: 13px 0;
+        padding: 11px 0;
         border-bottom: 1px solid #263b56;
     }
 
@@ -202,9 +195,13 @@
         text-align: center;
         margin-top: 10px;
     }
+
+    .hero {
+        padding-top: 20px;
+    }
 }
 
-/* Hamburger transforms into an X */
+/* Hamburger transforms into X */
 .menu-toggle.active span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
 }
@@ -215,4 +212,31 @@
 
 .menu-toggle.active span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Django notification messages */
+.site-messages {
+    position: fixed;
+    top: 90px;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    pointer-events: none;
+}
+
+.site-messages .alert {
+    margin-bottom: 12px;
+    border-radius: 7px;
+    pointer-events: auto;
+}
+
+/* Mobile navbar is in normal document flow */
+@media (max-width: 768px) {
+    .site-messages {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        padding-top: 12px;
+    }
 }

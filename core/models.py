@@ -107,6 +107,13 @@ class ServiceRequest(TimestampedModel):
     customer_name = models.CharField(max_length=120)
     phone = models.CharField(max_length=32)
     service = models.ForeignKey(Service, on_delete=models.PROTECT, related_name="requests")
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="service_requests",
+    )
     location = models.CharField(max_length=200)
     description = models.TextField()
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
@@ -121,3 +128,74 @@ class ServiceRequest(TimestampedModel):
 
     def __str__(self):
         return f"{self.customer_name} — {self.service} ({self.get_status_display()})"
+
+class Enquiry(TimestampedModel):
+
+    class EnquiryType(models.TextChoices):
+        GENERAL = "general", "General Inquiry"
+        QUOTATION = "quotation", "Quotation Request"
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        CONTACTED = "contacted", "Contacted"
+        QUOTED = "quoted", "Quotation Sent"
+        CLOSED = "closed", "Closed"
+
+    customer_name = models.CharField(max_length=120)
+    phone = models.CharField(max_length=32)
+    email = models.EmailField(blank=True)
+
+    enquiry_type = models.CharField(
+        max_length=20,
+        choices=EnquiryType.choices,
+        default=EnquiryType.GENERAL,
+    )
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="enquiries",
+    )
+
+    service = models.ForeignKey(
+        Service,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="enquiries",
+    )
+
+    message = models.TextField()
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def clean(self):
+        super().clean()
+
+        if self.phone and not any(
+            character.isdigit() for character in self.phone
+        ):
+            raise ValidationError({
+                "phone": "Enter a valid phone number."
+            })
+
+        if (
+            self.enquiry_type == self.EnquiryType.QUOTATION
+            and not self.product_id
+            and not self.service_id
+        ):
+            raise ValidationError(
+                "Select a product or service for a quotation request."
+            )
+
+    def __str__(self):
+        return f"{self.customer_name} - {self.get_enquiry_type_display()}"

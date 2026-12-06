@@ -6,22 +6,19 @@
     width: 100%;
     min-height: 60px;
     z-index: 1000;
-
     background: #101c30;
     border-bottom: 1px solid #263b56;
-
-    transition: background 0.3s ease,
-                box-shadow 0.3s ease;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Transparent navbar on homepage */
 .home-page .navbar {
     background: rgba(16, 28, 48, 0.25);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: none;
     backdrop-filter: blur(8px);
 }
 
-/* Solid navbar after scrolling */
+/* Solid navbar after scrolling or opening mobile menu */
 .home-page .navbar.scrolled,
 .home-page .navbar.menu-open {
     background: rgba(16, 28, 48, 0.97);
@@ -34,7 +31,6 @@
     max-width: 1400px;
     min-height: 60px;
     margin: 0 auto;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -142,19 +138,6 @@
         flex-wrap: wrap;
     }
 
-    .brand-logo {
-        width: 38px;
-        height: 38px;
-    }
-
-    .brand-main {
-        font-size: 19px;
-    }
-
-    .brand-sub {
-        font-size: 8px;
-    }
-
     .menu-toggle {
         display: block;
     }
@@ -162,18 +145,14 @@
     .nav-links {
         flex-basis: 100%;
         width: 100%;
-
         display: flex;
         flex-direction: column;
         align-items: stretch;
-
         max-height: 0;
         overflow: hidden;
         opacity: 0;
         visibility: hidden;
-
         padding: 0 15px;
-
         transition: max-height 0.35s ease,
                     padding 0.35s ease,
                     opacity 0.25s ease;
@@ -194,10 +173,6 @@
     .nav-contact {
         text-align: center;
         margin-top: 10px;
-    }
-
-    .hero {
-        padding-top: 20px;
     }
 }
 
@@ -230,7 +205,6 @@
     pointer-events: auto;
 }
 
-/* Mobile navbar is in normal document flow */
 @media (max-width: 768px) {
     .site-messages {
         position: relative;

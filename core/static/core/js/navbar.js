@@ -1,12 +1,12 @@
-document.addEventListener("DOMContentLoaded", function () {
 
+document.addEventListener("DOMContentLoaded", function () {
     const navbar = document.getElementById("siteNavbar");
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
     if (!navbar) return;
 
-    // Change navbar background when scrolling
+    // Update navbar appearance on scroll
     function updateNavbar() {
         navbar.classList.toggle("scrolled", window.scrollY > 30);
     }
@@ -17,7 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
         passive: true
     });
 
-    // Open and close mobile menu
+    if (!menuToggle || !navLinks) return;
+
+    // Close mobile navigation
     function closeMenu() {
         navLinks.classList.remove("show");
         menuToggle.classList.remove("active");
@@ -27,32 +29,36 @@ document.addEventListener("DOMContentLoaded", function () {
         menuToggle.setAttribute("aria-label", "Open navigation menu");
     }
 
-    if (menuToggle && navLinks) {
+    // Toggle mobile navigation
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("show");
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.classList.toggle("active", isOpen);
+        navbar.classList.toggle("menu-open", isOpen);
 
-            const isOpen = navLinks.classList.toggle("show");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
 
-            menuToggle.classList.toggle("active", isOpen);
-            navbar.classList.toggle("menu-open", isOpen);
+    // Close after selecting a link
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+    });
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
-            );
-        });
+    // Close with Escape
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
 
-        // Close menu after selecting a link
-        navLinks.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", closeMenu);
-        });
-
-        // Close menu with Escape
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                closeMenu();
-            }
-        });
-    }
+    // Reset menu when switching to desktop
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 850) {
+            closeMenu();
+        }
+    });
 });

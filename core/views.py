@@ -65,14 +65,14 @@ def product_detail(request, slug):
         {"product": product}
     )
 
-def services(request):
-    service_list = Service.objects.filter(is_active=True)
+# def services(request):
+#     service_list = Service.objects.filter(is_active=True)
 
-    return render(
-        request,
-        "core/services.html",
-        {"services": service_list}
-    )
+#     return render(
+#         request,
+#         "core/services.html",
+#         {"services": service_list}
+#     )
 
 
 def service_detail(request, slug):

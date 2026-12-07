@@ -1,6 +1,6 @@
 .form-page {
         min-height: 100vh;
-        padding: 80px 0 70px;
+        padding: 90px 0 70px;
         background: #f4f6f9;
     }
 
@@ -13,21 +13,34 @@
         box-shadow: 0 12px 35px rgba(16, 28, 48, 0.09);
     }
 
+    .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 24px;
+    }
+
     .form-heading {
         background: #101c30;
         color: #fff;
         padding: 35px;
+    
     }
 
     .form-heading h1 {
         font-size: 30px;
         font-weight: 700;
         margin-bottom: 10px;
+        text-align: center;
+        margin-inline: auto;
     }
 
     .form-heading p {
         color: #cbd5e1;
         margin: 0;
+        text-align: center;
+        margin-inline: auto;
     }
 
     .form-content {
@@ -53,8 +66,8 @@
     }
 
     .form-control:focus {
-        border-color: #d69b36;
-        box-shadow: 0 0 0 3px rgba(214, 155, 54, 0.13);
+        border-color: #0879d1;
+        box-shadow: 0 0 0 3px rgba(8, 121, 209, 0.14);
     }
 
     .field-error {
@@ -64,18 +77,27 @@
     }
 
     .submit-btn {
-        background: #d69b36;
-        color: #101c30;
-        border: none;
-        padding: 13px 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 12px 24px;
+        background: #0879d1;
+        color: #ffffff;
+        border: 1px solid #0879d1;
         border-radius: 7px;
+        font-size: 15px;
         font-weight: 700;
-        transition: 0.25s ease;
+        cursor: pointer;
+        transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
     }
 
     .submit-btn:hover {
-        background: #bd8425;
-        color: #fff;
+        background: #101c30;
+        border-color: #101c30;
+        color: #ffffff;
+        transform: translateY(-1px);
     }
 
     .form-note {
@@ -97,4 +119,64 @@
     .form-heading h1 {
         font-size: 24px;
     }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .submit-btn,
+    .back-btn-light {
+        width: 100%;
+    }
 }
+
+.back-btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 20px;
+    margin: 0;
+    border: 1px solid #d5dfec;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #0f1c2e;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(16, 28, 48, 0.05);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.back-btn-light:hover {
+    background: #0879d1;
+    border-color: #0879d1;
+    color: #ffffff;
+}
+
+.selected-service-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border-left: 4px solid #0879d1;
+    border-radius: 7px;
+    background: #f4f7fb;
+    color: #0f1c2e;
+}
+
+.selected-service-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #0879d1;
+}
+
+.selected-service-box strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+

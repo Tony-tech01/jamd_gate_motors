@@ -4,7 +4,7 @@
 {% block title %}Request a Service | JAM D Gate Motors{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'core/css/serviceRequest.css' %}">  
+<link rel="stylesheet" href="{% static 'core/css/enquiry_form.css' %}">  
 {% endblock %}
 
 {% block content %}
@@ -56,25 +56,36 @@
                             {% endfor %}
                         </div>
 
-                        <div class="col-md-6">
-                            <label for="{{ form.service.id_for_label }}" class="form-label">
-                                Service Required *
-                            </label>
-                            {{ form.service }}
-                            {% for error in form.service.errors %}
-                                <div class="field-error">{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                                                {% if selected_service %}
+                            <div class="col-12">
+                                <div class="selected-service-box">
+                                    <span class="selected-service-label">Selected Service</span>
+                                    <strong>{{ selected_service.title }}</strong>
+                                </div>
+                                {{ form.service.as_hidden }}
+                            </div>
+                        {% else %}
+                            <div class="col-md-6">
+                                <label for="{{ form.service.id_for_label }}" class="form-label">
+                                    Service Required *
+                                </label>
+                                {{ form.service }}
+                                {% for error in form.service.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
 
-                        <div class="col-md-6">
-                            <label for="{{ form.product.id_for_label }}" class="form-label">
-                                Related Equipment (Optional)
-                            </label>
-                            {{ form.product }}
-                            {% for error in form.product.errors %}
-                                <div class="field-error">{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.product.id_for_label }}" class="form-label">
+                                    Related Equipment (Optional)
+                                </label>
+                                {{ form.product }}
+                                {% for error in form.product.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
 
                         <div class="col-12">
                             <label for="{{ form.location.id_for_label }}" class="form-label">
@@ -97,10 +108,23 @@
                         </div>
 
                         <div class="col-12">
-                            <button type="submit" class="submit-btn">
-                                Submit Service Request
-                                <i class="bi bi-arrow-right ms-2"></i>
-                            </button>
+                            <div class="form-actions">
+                                {% if selected_service %}
+                                    <a href="{% url 'service_detail' selected_service.slug %}" class="back-btn-light">
+                                        &larr; Back to {{ selected_service.title }}
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'home' %}#services" class="back-btn-light">
+                                        &larr; Back to Services
+                                    </a>
+                                {% endif %}
+
+                                <button type="submit" class="submit-btn">
+                                    Submit Enquiry
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+
 
                             <p class="form-note">
                                 Fields marked with * are required.

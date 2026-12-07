@@ -55,6 +55,7 @@ Home | JAM D Gate Motors
 
 </section>
 
+
 <!-- SERVICES SECTION -->
 <section class="services-section" id="services">
 
@@ -68,53 +69,94 @@ Home | JAM D Gate Motors
                 Reliable gate automation and security services
                 from installation to ongoing maintenance.
             </p>
-        </div>
+        </div>  
+                
+               
+        {% if featured_services %}
+        <div class="service-mobile-container">
 
-        <div class="services-grid">
-
-            {% for service in featured_services %}
-
-                <a href="{% url 'service_detail' service.slug %}"
-                   class="service-card">
-
-                    {% if service.image %}
-                        <div class="service-card-image">
-                            <img src="{{ service.image.url }}"
-                                 alt="{{ service.title }}">
+            <!-- 1. Featured Service Card (Image + Description on top) -->
+            <div class="service-mobile-featured">
+                <a href="{% url 'service_detail' featured_services.0.slug %}">
+                    {% if featured_services.0.image %}
+                        <div class="mobile-card-img">
+                            <img src="{{ featured_services.0.image.url }}" alt="{{ featured_services.0.title }}">
                         </div>
                     {% endif %}
+                    <div class="mobile-card-info">
+                        <span class="service-number">01</span>
+                        <h3>{{ featured_services.0.title }}</h3>
+                        <p>{{ featured_services.0.description|truncatewords:14 }}</p>
+                        <span class="service-link">Learn More &rarr;</span>
+                    </div>
+                </a>
+            </div>
 
+            <!-- 2. Dropdown Button + Expandable List of Other Services -->
+            {% if featured_services|length > 1 %}
+            <div class="service-mobile-dropdown">
+                <button type="button"
+                        class="service-dropdown-btn"
+                        id="serviceDropdownBtn"
+                        aria-expanded="false"
+                        aria-controls="serviceDropdownMenu">
+                    <span>View Other Services ({{ featured_services|length|add:"-1" }})</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+
+                <div class="service-dropdown-menu" id="serviceDropdownMenu" hidden>
+                    {% for service in featured_services|slice:"1:" %}
+                        <a href="{% url 'service_detail' service.slug %}" class="service-dropdown-item">
+                            {% if service.image %}
+                                <img src="{{ service.image.url }}" alt="{{ service.title }}" class="dropdown-item-thumb">
+                            {% endif %}
+                            <div class="dropdown-item-text">
+                                <strong>{{ service.title }}</strong>
+                                <span>{{ service.description|truncatewords:9 }}</span>
+                            </div>
+                            <span class="dropdown-item-arrow">&rarr;</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+        <div class="services-grid">
+            {% for service in featured_services %}
+                <a href="{% url 'service_detail' service.slug %}" class="service-card">
+                    {% if service.image %}
+                        <div class="service-card-image">
+                            <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        </div>
+                    {% endif %}
                     <div class="service-card-content">
-
                         <span class="service-number">
                             {{ forloop.counter|stringformat:"02d" }}
                         </span>
-
                         <h3>{{ service.title }}</h3>
-
-                        <p>
-                            {{ service.description|truncatewords:12 }}
-                        </p>
-
-                        <span class="service-link">
-                            Learn More &rarr;
-                        </span>
-
+                        <p>{{ service.description|truncatewords:12 }}</p>
+                        <span class="service-link">Learn More &rarr;</span>
                     </div>
-
                 </a>
-
             {% empty %}
-
                 <p class="services-empty">
-                    Our services are being updated.
-                    Contact us to learn more.
+                    Our services are being updated. Contact us to learn more.
                 </p>
-
             {% endfor %}
-
         </div>
-
+        <div class="section-action services-cta">
+            <a href="{% url 'service_request' %}" class="btn-primary">
+                Request a service
+                <span>→</span>
+            </a>
+        </div>
     </div>
 
 </section>
@@ -284,4 +326,21 @@ Home | JAM D Gate Motors
 
 </section>
 
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("serviceDropdownBtn");
+    const menu = document.getElementById("serviceDropdownMenu");
+    if (!btn || !menu) return;
+
+    btn.addEventListener("click", function () {
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        menu.hidden = isOpen;
+    });
+});
+</script>
 {% endblock %}

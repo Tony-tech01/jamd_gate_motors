@@ -109,11 +109,24 @@ def enquiry_create(request):
     })
 
 def service_request_create(request):
+    selected_service = None
+    service_slug = request.GET.get("service")
+
+    if service_slug:
+        selected_service = Service.objects.filter(
+            slug=service_slug,
+            is_active=True
+        ).first()
+
     if request.method == "POST":
         form = ServiceRequestForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            service_request = form.save(commit=False)
+            if selected_service:
+                service_request.service = selected_service
+            service_request.save()
+
             messages.success(
                 request,
                 "Your service request has been submitted successfully. "
@@ -122,8 +135,10 @@ def service_request_create(request):
             return redirect("service_request")
 
     else:
-        form = ServiceRequestForm()
+        initial_data = {"service": selected_service} if selected_service else {}
+        form = ServiceRequestForm(initial=initial_data)
 
     return render(request, "core/service_request_form.html", {
         "form": form,
+        "selected_service": selected_service,
     })

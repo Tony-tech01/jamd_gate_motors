@@ -1,0 +1,65 @@
+{% extends "core/main.html" %}
+{% load static %}
+
+{% block title %}
+{{ service.title }} | JAM D Gate Motors
+{% endblock %}
+
+{% block content %}
+<section class="service-detail-section">
+    <div class="container">
+
+        
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="{% url 'home' %}#services">Services</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">{{ service.title }}</span>
+        </nav>
+
+     
+        <div class="service-detail-content">
+
+            <div class="service-detail-image">
+                {% if service.image %}
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                {% else %}
+                    <div class="service-detail-placeholder">
+                        <span>Image coming soon</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="service-detail-text">
+                
+                <h1>{{ service.title }}</h1>
+
+                {% if service.description %}
+                    <div class="service-description">
+                        {{ service.description|linebreaks }}
+                    </div>
+                {% else %}
+                    <p class="service-description">
+                        Contact JAM D Gate Motors for full specifications, installation details, and a tailored quote for this service.
+                    </p>
+                {% endif %}
+
+                <div class="service-detail-actions">
+                    <a href="{% url 'service_request' %}?service={{ service.slug }}" class="btn-primary">
+                        Request This Service
+                        <span>&rarr;</span>
+                    </a>
+
+
+                    <a href="{% url 'home' %}#services" class="back-btn">
+                        &larr; Back to Services
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

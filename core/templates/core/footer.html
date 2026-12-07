@@ -1,0 +1,77 @@
+{% load static %}
+
+<footer class="site-footer">
+    <div class="site-container">
+        <div class="footer-grid">
+
+            
+            <div class="footer-brand">
+                <a href="{% url 'home' %}" class="brand">
+                    <img src="{% static 'core/images/fav_icon1.png' %}"
+                         alt="JAM D Gate Motors Logo"
+                         class="brand-logo">
+                    <span class="brand-text">
+                        <span class="brand-main">JAM D</span>
+                        <span class="brand-sub">GATE MOTORS</span>
+                    </span>
+                </a>
+
+                <p class="footer-about">
+                    Automated gate solutions, Centurion gate motors, and perimeter security installations for homes, estates, and commercial properties across Kenya.
+                </p>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'home' %}#services">Our Services</a></li>
+                    <li><a href="{% url 'equipment' %}">Equipment</a></li>
+                    <li><a href="{% url 'home' %}#work">Our Work</a></li>
+                    <li><a href="{% url 'enquiry' %}">Request a Quote</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="{% url 'service_request' %}">Gate Motor Installation</a></li>
+                    <li><a href="{% url 'service_request' %}">Repairs &amp; Maintenance</a></li>
+                    <li><a href="{% url 'service_request' %}">Electric Fencing</a></li>
+                    <li><a href="{% url 'service_request' %}">Access Control Systems</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <span>Phone:</span>
+                        <a href="tel:+254717340000">0717 340 000</a>
+                    </li>
+                    <li>
+                        <span>WhatsApp:</span>
+                        <a href="https://wa.me" target="_blank" rel="noopener noreferrer">0114 229 942</a>
+                    </li>
+                    <li>
+                        <span>Location:</span>
+                        Thika rd Astrol building room 903 c
+                    </li>
+                    <li>
+                        <span>Hours:</span>
+                        open daily 6:00 AM - 6:00 PM
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} JAM D Gate Motors. All rights reserved.</p>
+            <a href="#" class="footer-top-link">Back to top &uarr;</a>
+        </div>
+    </div>
+</footer>

@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const navbar = document.getElementById("siteNavbar");
     const menuToggle = document.getElementById("menuToggle");

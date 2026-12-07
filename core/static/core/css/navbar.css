@@ -213,4 +213,8 @@
         right: auto;
         padding-top: 12px;
     }
+
+    .site-messages:empty {
+        display: none;
+    }
 }

@@ -33,7 +33,6 @@
                             {% endfor %}
                         </div>
                     {% endif %}
-
                     <div class="row g-4">
 
                         <div class="col-md-6">
@@ -107,16 +106,23 @@
                         </div>
 
                         <div class="col-12">
-                            <button type="submit" class="submit-btn">
-                                Submit Enquiry
-                                <i class="bi bi-arrow-right ms-2"></i>
-                            </button>
+                            <div class="form-actions">
+                                <a href="{% url 'home' %}" class="back-btn-light">
+                                    &larr; Back to Home
+                                </a>
+
+                                <button type="submit" class="submit-btn">
+                                    Submit Enquiry
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
 
                             <p class="form-note">
                                 Fields marked with * are required.
-                                Submitting this form does not commit you to a purchase.
+                                We will review your enquiry and get back to you as soon as possible.
                             </p>
                         </div>
+
 
                     </div>
                 </form>

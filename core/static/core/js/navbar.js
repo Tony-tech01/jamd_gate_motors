@@ -60,4 +60,41 @@ document.addEventListener("DOMContentLoaded", function () {
             closeMenu();
         }
     });
+
+    // Highlight active nav link based on current URL or homepage scroll section
+    const navLinkItems = Array.from(navLinks.querySelectorAll(".nav-link"));
+
+    function setActiveNav(matchHref) {
+        navLinkItems.forEach(function (link) {
+            const href = link.getAttribute("href") || "";
+            link.classList.toggle("is-active", href === matchHref);
+        });
+    }
+
+    const currentPath = window.location.pathname;
+    const sections = ["services", "equipment", "work"]
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+    if (sections.length > 0 && currentPath === "/") {
+        function updateActiveSection() {
+            const scrollPos = window.scrollY + 160;
+            let activeHash = "";
+
+            sections.forEach(function (sec) {
+                if (scrollPos >= sec.offsetTop) {
+                    activeHash = "/#" + sec.id;
+                }
+            });
+
+            setActiveNav(activeHash || "/");
+        }
+
+        updateActiveSection();
+        window.addEventListener("scroll", updateActiveSection, { passive: true });
+    } else if (currentPath.startsWith("/equipment")) {
+        setActiveNav("/#equipment");
+    } else if (currentPath.startsWith("/services") || currentPath.startsWith("/service-request")) {
+        setActiveNav("/#services");
+    }
 });

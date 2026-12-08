@@ -7,7 +7,7 @@
 
 {% block content %}
 <section class="service-detail-section">
-    <div class="container">
+    <div class="site-container">
 
         
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -20,6 +20,7 @@
 
      
         <div class="service-detail-content">
+            <h1>{{ service.title }}</h1>
 
             <div class="service-detail-image">
                 {% if service.image %}
@@ -33,7 +34,7 @@
 
             <div class="service-detail-text">
                 
-                <h1>{{ service.title }}</h1>
+                
 
                 {% if service.description %}
                     <div class="service-description">

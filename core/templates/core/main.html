@@ -31,9 +31,8 @@
     {% include 'core/navbar.html' %}
 
   {% if messages %}
-  <div class="container mt-3">
       <div class="site-messages">
-          <div class="container">
+          <div class="site-container">
               {% for message in messages %}
                   <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
                       role="alert">
@@ -50,7 +49,7 @@
               {% endfor %}
           </div>
       </div>
-  </div>
+  
   {% endif %}
 
   {% block content %}{% endblock %}

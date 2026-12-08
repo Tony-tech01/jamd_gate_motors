@@ -65,35 +65,55 @@
                             {% endfor %}
                         </div>
 
-                        <div class="col-md-6">
-                            <label for="{{ form.enquiry_type.id_for_label }}" class="form-label">
-                                Enquiry Type *
-                            </label>
-                            {{ form.enquiry_type }}
-                            {% for error in form.enquiry_type.errors %}
-                                <div class="field-error">{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                        {% if selected_product %}
+                            <div class="col-md-6">
+                                <div class="selected-service-box">
+                                    <span class="selected-service-label">Requesting Quote For</span>
+                                    <strong>{{ selected_product.name }}</strong>
+                                </div>
+                                {{ form.product.as_hidden }}
+                                {{ form.enquiry_type.as_hidden }}
+                            </div>
+                        {% elif selected_service %}
+                            <div class="col-md-6">
+                                <div class="selected-service-box">
+                                    <span class="selected-service-label">Requesting Quote For</span>
+                                    <strong>{{ selected_service.title }}</strong>
+                                </div>
+                                {{ form.service.as_hidden }}
+                                {{ form.enquiry_type.as_hidden }}
+                            </div>
+                        {% else %}
+                            <div class="col-md-6">
+                                <label for="{{ form.enquiry_type.id_for_label }}" class="form-label">
+                                    Enquiry Type *
+                                </label>
+                                {{ form.enquiry_type }}
+                                {% for error in form.enquiry_type.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
 
-                        <div class="col-md-6">
-                            <label for="{{ form.product.id_for_label }}" class="form-label">
-                                Equipment (Optional)
-                            </label>
-                            {{ form.product }}
-                            {% for error in form.product.errors %}
-                                <div class="field-error">{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.product.id_for_label }}" class="form-label">
+                                    Equipment (Optional)
+                                </label>
+                                {{ form.product }}
+                                {% for error in form.product.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
 
-                        <div class="col-md-6">
-                            <label for="{{ form.service.id_for_label }}" class="form-label">
-                                Service (Optional)
-                            </label>
-                            {{ form.service }}
-                            {% for error in form.service.errors %}
-                                <div class="field-error">{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.service.id_for_label }}" class="form-label">
+                                    Service (Optional)
+                                </label>
+                                {{ form.service }}
+                                {% for error in form.service.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
 
                         <div class="col-12">
                             <label for="{{ form.message.id_for_label }}" class="form-label">
@@ -107,9 +127,19 @@
 
                         <div class="col-12">
                             <div class="form-actions">
-                                <a href="{% url 'home' %}" class="back-btn-light">
-                                    &larr; Back to Home
-                                </a>
+                                {% if selected_product %}
+                                    <a href="{% url 'product_detail' selected_product.slug %}" class="back-btn-light">
+                                        &larr; Back to {{ selected_product.name }}
+                                    </a>
+                                {% elif selected_service %}
+                                    <a href="{% url 'service_detail' selected_service.slug %}" class="back-btn-light">
+                                        &larr; Back to {{ selected_service.title }}
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'home' %}" class="back-btn-light">
+                                        &larr; Back to Home
+                                    </a>
+                                {% endif %}
 
                                 <button type="submit" class="submit-btn">
                                     Submit Enquiry

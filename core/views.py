@@ -2,6 +2,7 @@
 from django.shortcuts import get_object_or_404, render, redirect
 from django.conf import settings
 from django.contrib import messages
+from django.urls import reverse
 
 from .models import Product, Service, Enquiry, ServiceRequest
 from .forms import EnquiryForm, ServiceRequestForm
@@ -89,24 +90,66 @@ def service_detail(request, slug):
     )
 
 def enquiry_create(request):
+    selected_product = None
+    selected_service = None
+
+    service_slug = request.GET.get("service")
+    product_slug = request.GET.get("product")
+
+    if product_slug:
+        selected_product = Product.objects.filter(
+            slug=product_slug,
+            is_active=True
+        ).first()
+    elif service_slug:
+        selected_service = Service.objects.filter(
+            slug=service_slug,
+            is_active=True
+        ).first()
+    
+
     if request.method == "POST":
         form = EnquiryForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            enquiry = form.save(commit=False)
+            if selected_product:
+                enquiry.product = selected_product
+                enquiry.enquiry_type = Enquiry.EnquiryType.QUOTATION
+            elif selected_service:
+                enquiry.service = selected_service
+                enquiry.enquiry_type = Enquiry.EnquiryType.QUOTATION
+            enquiry.save()
+
             messages.success(
                 request,
                 "Your enquiry has been submitted successfully. "
                 "Our team will contact you."
             )
-            return redirect("enquiry")
+            redirect_url = reverse("enquiry")
+            if selected_product:
+                redirect_url += f"?product={selected_product.slug}"
+            elif selected_service:
+                redirect_url += f"?service={selected_service.slug}"
+            return redirect(redirect_url)
 
     else:
-        form = EnquiryForm()
+        initial_data = {}
+        if selected_product:
+            initial_data["product"] = selected_product
+            initial_data["enquiry_type"] = Enquiry.EnquiryType.QUOTATION
+        elif selected_service:
+            initial_data["service"] = selected_service
+            initial_data["enquiry_type"] = Enquiry.EnquiryType.QUOTATION
+        form = EnquiryForm(initial=initial_data)
 
     return render(request, "core/enquiry_form.html", {
         "form": form,
+        "selected_product": selected_product,
+        "selected_service": selected_service,
     })
+
+
 
 def service_request_create(request):
     selected_service = None

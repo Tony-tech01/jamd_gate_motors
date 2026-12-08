@@ -3,7 +3,7 @@
 {% load static %}
 
 {% block title %}
-Home | JAM D Gate Motors
+JAM D Gate Motors
 {% endblock %}
 
  
@@ -75,7 +75,7 @@ Home | JAM D Gate Motors
         {% if featured_services %}
         <div class="service-mobile-container">
 
-            <!-- 1. Featured Service Card (Image + Description on top) -->
+           
             <div class="service-mobile-featured">
                 <a href="{% url 'service_detail' featured_services.0.slug %}">
                     {% if featured_services.0.image %}
@@ -84,7 +84,6 @@ Home | JAM D Gate Motors
                         </div>
                     {% endif %}
                     <div class="mobile-card-info">
-                        <span class="service-number">01</span>
                         <h3>{{ featured_services.0.title }}</h3>
                         <p>{{ featured_services.0.description|truncatewords:14 }}</p>
                         <span class="service-link">Learn More &rarr;</span>
@@ -92,7 +91,7 @@ Home | JAM D Gate Motors
                 </a>
             </div>
 
-            <!-- 2. Dropdown Button + Expandable List of Other Services -->
+           
             {% if featured_services|length > 1 %}
             <div class="service-mobile-dropdown">
                 <button type="button"
@@ -137,9 +136,6 @@ Home | JAM D Gate Motors
                         </div>
                     {% endif %}
                     <div class="service-card-content">
-                        <span class="service-number">
-                            {{ forloop.counter|stringformat:"02d" }}
-                        </span>
                         <h3>{{ service.title }}</h3>
                         <p>{{ service.description|truncatewords:12 }}</p>
                         <span class="service-link">Learn More &rarr;</span>
@@ -219,7 +215,7 @@ Home | JAM D Gate Motors
                                 <h3>{{ product.name }}</h3>
                                 <p>{{ product.description|truncatewords:32 }}</p>
                                 <a
-                                    href="{% url 'equipment' %}#product-{{ product.slug }}"
+                                    href="{% url 'product_detail' product.slug %}"
                                     class="btn-primary"
                                 >
                                     View equipment <span aria-hidden="true">→</span>

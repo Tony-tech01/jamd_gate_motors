@@ -13,89 +13,128 @@
 {% block body_class %}product-detail-page{% endblock %}
 
 {% block content %}
-<main class="container py-5 product-detail">
-    <nav class="site-breadcrumb" aria-label="Breadcrumb">
-        <ol>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li>
-                <span class="breadcrumb-separator" aria-hidden="true">/</span>
-                <a href="{% url 'equipment' %}">Equipment</a>
-            </li>
-            <li>
-                <span class="breadcrumb-separator" aria-hidden="true">/</span>
-                <span aria-current="page">{{ product.name }}</span>
-            </li>
-        </ol>
-    </nav>
+<main class="product-detail">
+    <div class="site-container">
 
-    <h1>{{ product.name }}</h1>
+        <nav class="site-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li>
+                    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                    <a href="{% url 'equipment' %}">Equipment</a>
+                </li>
+                <li>
+                    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                    <span aria-current="page">{{ product.name }}</span>
+                </li>
+            </ol>
+        </nav>
 
-    {% if product.image %}
-        <img
-            src="{{ product.image.url }}"
-            class="img-fluid rounded my-3"
-            alt="{{ product.name }}"
-        >
-    {% else %}
-    <div class="product-image-placeholder">
-        Image coming soon
-    </div>
-{% endif %}
+        <div class="product-detail__grid">
 
-    {% if product.description %}
-        <div class="my-3">
-            {{ product.description|linebreaks }}
-        </div>
-    {% endif %}
+            <div class="product-detail__image">
+                {% if product.image %}
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+                {% else %}
+                    <div class="product-image-placeholder">
+                        Image coming soon
+                    </div>
+                {% endif %}
+            </div>
 
-    <section aria-labelledby="specifications-heading">
-        <h2 id="specifications-heading" class="h3 mt-5">
-            Technical Specifications
-        </h2>
+            <div class="product-detail__info">
+                {% if product.category %}
+                    <span class="equipment-card__category">
+                        {{ product.get_category_display }}
+                    </span>
+                {% endif %}
 
-        {% with specifications=product.specifications.all %}
-            {% if specifications %}
-                <div class="table-responsive">
-                    <table class="table table-striped align-middle">
-                        <thead>
-                            <tr>
-                                <th scope="col">Specification</th>
-                                <th scope="col">Details</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for spec in specifications %}
-                                <tr>
-                                    <th scope="row">{{ spec.name }}</th>
-                                    <td>
-                                        {{ spec.value|linebreaksbr }}
+                <h1>{{ product.name }}</h1>
 
-                                        {% if spec.notes %}
-                                            <small class="d-block text-muted mt-1">
-                                                {{ spec.notes|linebreaksbr }}
-                                            </small>
-                                        {% endif %}
+                {% if product.description %}
+                    <div class="product-detail__description">
+                        {{ product.description|linebreaks }}
+                    </div>
+                {% endif %}
 
-                                        {% if spec.source_url %}
-                                            <a
-                                                href="{{ spec.source_url }}"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                class="small d-inline-block mt-1"
-                                            >
-                                                Source
-                                            </a>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+                <div class="product-detail__actions">
+                    <a
+                        class="equipment-action equipment-action--quote"
+                        href="{% url 'enquiry' %}?product={{ product.slug }}"
+                    >
+                        Request a Quote
+                    </a>
+
+                    <a
+                        class="equipment-action equipment-action--whatsapp"
+                        href="https://wa.me{{ product.name|urlencode }}.%20Please%20share%20purchase%20and%20installation%20details."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        WhatsApp
+                    </a>
+
+                    <a href="{% url 'equipment' %}" class="back-btn-light">
+                        &larr; Back to Equipment
+                    </a>
                 </div>
-            {% else %}
-                <p>Specifications for this motor will be added soon.</p>
-            {% endif %}
-        {% endwith %}
-    </section>
+            </div>
+
+        </div>
+
+        <section class="product-detail__specs" aria-labelledby="specifications-heading">
+            <h2 id="specifications-heading">
+                Technical Specifications
+            </h2>
+
+            {% with specifications=product.specifications.all %}
+                {% if specifications %}
+                    <div class="table-responsive product-specs-table-wrap">
+                        <table class="table table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Specification</th>
+                                    <th scope="col">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for spec in specifications %}
+                                    <tr>
+                                        <th scope="row">{{ spec.name }}</th>
+                                        <td>
+                                            {{ spec.value|linebreaksbr }}
+
+                                            {% if spec.notes %}
+                                                <small class="d-block text-muted mt-1">
+                                                    {{ spec.notes|linebreaksbr }}
+                                                </small>
+                                            {% endif %}
+
+                                            {% if spec.source_url %}
+                                                <a
+                                                    href="{{ spec.source_url }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="small d-inline-block mt-1"
+                                                >
+                                                    Source
+                                                </a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Specifications for this motor will be added soon.</p>
+                {% endif %}
+            {% endwith %}
+        </section>
+
+    </div>
 </main>
 {% endblock %}

@@ -819,3 +819,16 @@ body.product-detail-page {
         justify-content: center;
     }
 }
+
+.product-catalog-page .products-page,
+.product-detail-page .product-detail {
+    padding-top: 90px;
+}
+
+@media (max-width: 850px) {
+    .product-catalog-page .products-page,
+    .product-detail-page .product-detail {
+        padding-top: 25px;
+    }
+}
+

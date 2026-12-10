@@ -4,21 +4,24 @@
     top: 0;
     left: 0;
     width: 100%;
-    min-height: 60px;
+    min-height: 50px;
     z-index: 1000;
     background: #101c30;
     border-bottom: 1px solid #263b56;
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Transparent navbar on homepage */
+.nav-logo img {
+    max-height: 36px;
+}
+
 .home-page .navbar {
     background: rgba(16, 28, 48, 0.25);
     border-bottom: none;
     backdrop-filter: blur(8px);
 }
 
-/* Solid navbar after scrolling or opening mobile menu */
+
 .home-page .navbar.scrolled,
 .home-page .navbar.menu-open {
     background: rgba(16, 28, 48, 0.97);
@@ -29,14 +32,15 @@
 .nav-container {
     width: 84%;
     max-width: 1400px;
-    min-height: 60px;
+    min-height: 50px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding-block: 4px;
 }
 
-/* Brand */
+
 .brand {
     display: flex;
     align-items: center;
@@ -162,16 +166,20 @@
     .navbar {
         position: sticky;
         top: 0;
-        min-height: 60px;
+        min-height: 48px;
+    }
+
+    .nav-logo img {
+        max-height: 32px;
     }
 
     .site-messages {
-        top: 68px;
+        top: 56px;
     }
 
     .nav-container {
         width: 90%;
-        min-height: 60px;
+        min-height: 48px;
         flex-wrap: wrap;
     }
 
@@ -237,7 +245,7 @@
 
 .site-messages {
     position: fixed;
-    top: 76px;
+    top: 60px;
     left: 0;
     right: 0;
     z-index: 1100;

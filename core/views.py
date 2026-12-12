@@ -12,6 +12,10 @@ def home(request):
     featured_services = Service.objects.filter(
         is_active=True        
     )
+    published_gallery = GalleryItem.objects.filter(is_published=True)
+    featured_work_video = published_gallery.filter(
+        media_type=GalleryItem.MediaType.VIDEO
+    ).order_by("-is_featured", "display_order", "id").first()
     context = {
         "total_products": active_products.count(),
         "total_services": Service.objects.filter(is_active=True).count(),
@@ -19,12 +23,23 @@ def home(request):
         "total_requests": 0,
         "featured_products": active_products.filter(featured=True)[:8],
         "featured_services": featured_services,
-        "work_media": GalleryItem.objects.filter(
-            is_published=True
-        ).order_by("-is_featured", "display_order", "id")[:6],
+        "featured_work_video": featured_work_video,
+        "has_gallery_photos": published_gallery.filter(
+            media_type=GalleryItem.MediaType.IMAGE
+        ).exists(),
     }
 
     return render(request, "core/home.html", context)
+
+
+def work_gallery(request):
+    gallery_items = GalleryItem.objects.filter(
+        is_published=True
+    ).order_by("-is_featured", "display_order", "id")
+
+    return render(request, "core/work_gallery.html", {
+        "gallery_items": gallery_items,
+    })
 
 
 def equipment(request):

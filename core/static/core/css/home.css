@@ -775,6 +775,14 @@ body {
     object-fit: cover;
 }
 
+.work-card__media--image-top img {
+    object-position: center top;
+}
+
+.work-card__media--image-bottom img {
+    object-position: center bottom;
+}
+
 .work-card__media video {
     display: block;
     width: auto;
@@ -840,6 +848,65 @@ body {
 .section-action {
     margin-top: 28px;
     text-align: center;
+}
+
+.work-card--home-video {
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.work-gallery-page {
+    min-height: 70vh;
+    padding: 100px 0 80px;
+    background: var(--surface-light-alt);
+    color: var(--text-dark);
+}
+
+.work-gallery-back {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.work-gallery-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.work-gallery-back:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.work-gallery-heading {
+    max-width: 680px;
+    margin: 10px 0 30px;
+}
+
+.work-gallery-heading h1 {
+    margin: 0 0 12px;
+    color: var(--text-dark);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.work-gallery-heading p {
+    margin: 0;
+    color: var(--text-dark-muted);
+    line-height: 1.7;
+}
+
+.work-gallery-page .work-card__content h2 {
+    margin: 0 0 8px;
+    color: var(--text-dark);
+    font-size: 18px;
+    line-height: 1.35;
 }
 
 /* =====================================================
@@ -1066,6 +1133,10 @@ body {
 @media (max-width: 850px) {
     .work-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-gallery-page {
+        padding-block: 25px 60px;
     }
 
     .hero {

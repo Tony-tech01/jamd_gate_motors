@@ -50,8 +50,9 @@ class GalleryItemAdmin(admin.ModelAdmin):
     list_editable = ("is_featured", "is_published", "display_order")
     fieldsets = (
         (None, {"fields": ("title", "caption", "media_type", "image", "video")}),
+        ("Photo framing", {"fields": ("alt_text", "image_position")}),
         ("Video options", {"fields": ("poster", "captions")}),
-        ("Display", {"fields": ("alt_text", "is_featured", "is_published", "display_order")}),
+        ("Display", {"fields": ("is_featured", "is_published", "display_order")}),
     )
 
 

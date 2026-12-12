@@ -104,10 +104,21 @@ class GalleryItem(TimestampedModel):
         IMAGE = "image", "Photo"
         VIDEO = "video", "Video"
 
+    class ImagePosition(models.TextChoices):
+        TOP = "top", "Top"
+        CENTER = "center", "Center"
+        BOTTOM = "bottom", "Bottom"
+
     media_type = models.CharField(max_length=10, choices=MediaType.choices)
     title = models.CharField(max_length=160, blank=True)
     caption = models.CharField(max_length=220, blank=True)
     image = models.ImageField(upload_to="work/images/", blank=True)
+    image_position = models.CharField(
+        max_length=10,
+        choices=ImagePosition.choices,
+        default=ImagePosition.BOTTOM,
+        help_text="Choose which vertical part of the photo stays visible when cropped.",
+    )
     video = models.FileField(
         upload_to="work/videos/",
         blank=True,

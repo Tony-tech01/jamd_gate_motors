@@ -255,39 +255,39 @@ JAM D Gate Motors
             <p>Real installations and gate automation projects from the JAM D team.</p>
         </div>
 
-        {% if work_media %}
-            <div class="work-gallery">
-                {% for item in work_media %}
-                    <article class="work-card{% if forloop.first %} work-card--featured{% endif %}">
-                        <div class="work-card__media{% if item.media_type == "video" %} work-card__media--video{% endif %}">
-                            {% if item.media_type == "video" %}
-                                <video controls playsinline preload="metadata" loading="lazy"
-                                       {% if item.poster %}poster="{{ item.poster.url }}"{% endif %}
-                                       aria-label="{{ item.title|default:'Gate automation video' }}">
-                                    <source src="{{ item.video.url }}" type="{{ item.video_mime_type }}">
-                                    {% if item.captions %}
-                                        <track kind="captions" src="{{ item.captions.url }}" srclang="en" label="English">
-                                    {% endif %}
-                                    Your browser does not support the video element.
-                                </video>
-                            {% elif item.image %}
-                                <img src="{{ item.image.url }}" alt="{{ item.alt_text }}" loading="lazy">
-                            {% endif %}
-                        </div>
-                        {% if item.title or item.caption %}
-                            <div class="work-card__content">
-                                {% if item.title %}<h3>{{ item.title }}</h3>{% endif %}
-                                {% if item.caption %}<p>{{ item.caption }}</p>{% endif %}
-                            </div>
+        {% if featured_work_video %}
+            <article class="work-card work-card--featured work-card--home-video">
+                <div class="work-card__media work-card__media--video">
+                    <video controls playsinline preload="metadata" loading="lazy"
+                           {% if featured_work_video.poster %}poster="{{ featured_work_video.poster.url }}"{% endif %}
+                           aria-label="{{ featured_work_video.title|default:'Gate automation video' }}">
+                        <source src="{{ featured_work_video.video.url }}" type="{{ featured_work_video.video_mime_type }}">
+                        {% if featured_work_video.captions %}
+                            <track kind="captions" src="{{ featured_work_video.captions.url }}" srclang="en" label="English">
                         {% endif %}
-                    </article>
-                {% endfor %}
-            </div>
+                        Your browser does not support the video element.
+                    </video>
+                </div>
+                {% if featured_work_video.title or featured_work_video.caption %}
+                    <div class="work-card__content">
+                        {% if featured_work_video.title %}<h3>{{ featured_work_video.title }}</h3>{% endif %}
+                        {% if featured_work_video.caption %}<p>{{ featured_work_video.caption }}</p>{% endif %}
+                    </div>
+                {% endif %}
+            </article>
         {% else %}
             <div class="work-empty">
                 <span class="work-empty__icon" aria-hidden="true">&#9654;</span>
-                <h3>Our latest work is coming soon</h3>
-                <p>Check back soon to see our gate automation installations.</p>
+                <h3>Our featured video is coming soon</h3>
+                <p>Check back soon to see our gate automation work.</p>
+            </div>
+        {% endif %}
+
+        {% if has_gallery_photos %}
+            <div class="section-action">
+                <a href="{% url 'work_gallery' %}" class="btn-primary">
+                    View photo gallery <span aria-hidden="true">&rarr;</span>
+                </a>
             </div>
         {% endif %}
     </div>

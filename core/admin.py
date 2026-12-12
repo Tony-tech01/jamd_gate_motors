@@ -1,6 +1,13 @@
 ﻿from django.contrib import admin
 
-from .models import Product, ProductSpecification, Service, ServiceRequest, Enquiry
+from .models import (
+    Enquiry,
+    GalleryItem,
+    Product,
+    ProductSpecification,
+    Service,
+    ServiceRequest,
+)
 
 
 class ProductSpecificationInline(admin.TabularInline):
@@ -33,6 +40,19 @@ class ServiceAdmin(admin.ModelAdmin):
     list_filter = ("featured", "is_active", "created_at")
     search_fields = ("title", "description")
     readonly_fields = ("slug", "created_at", "updated_at")
+
+
+@admin.register(GalleryItem)
+class GalleryItemAdmin(admin.ModelAdmin):
+    list_display = ("title", "media_type", "is_featured", "is_published", "display_order")
+    list_filter = ("is_featured", "is_published")
+    search_fields = ("title", "caption", "alt_text")
+    list_editable = ("is_featured", "is_published", "display_order")
+    fieldsets = (
+        (None, {"fields": ("title", "caption", "media_type", "image", "video")}),
+        ("Video options", {"fields": ("poster", "captions")}),
+        ("Display", {"fields": ("alt_text", "is_featured", "is_published", "display_order")}),
+    )
 
 
 @admin.register(ServiceRequest)

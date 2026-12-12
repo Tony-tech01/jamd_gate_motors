@@ -4,7 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.urls import reverse
 
-from .models import Product, Service, Enquiry, ServiceRequest
+from .models import Product, Service, Enquiry, ServiceRequest, GalleryItem
 from .forms import EnquiryForm, ServiceRequestForm
 
 def home(request):
@@ -19,6 +19,9 @@ def home(request):
         "total_requests": 0,
         "featured_products": active_products.filter(featured=True)[:8],
         "featured_services": featured_services,
+        "work_media": GalleryItem.objects.filter(
+            is_published=True
+        ).order_by("-is_featured", "display_order", "id")[:6],
     }
 
     return render(request, "core/home.html", context)

@@ -11,8 +11,8 @@
     --white: #ffffff;
     --muted: #aab8ca;
     --border: #2b415e;
-    --content-width: 1200px;
-    --page-gutter: 24px;
+    --content-width: 1240px;
+    --page-gutter: clamp(16px, 5vw, 64px);
     --surface-light: #f4f7fb;
     --surface-light-alt: #e8eef6;
     --card-light: #ffffff;
@@ -45,7 +45,7 @@ body {
 }
 
 .site-container {
-    width: min(1240px, 88%);
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
     padding-inline: 0;
     margin-inline: auto;
 }
@@ -60,7 +60,7 @@ body {
     height: 100vh;
     align-items: center;
     overflow: hidden;
-    padding: 130px 8% 80px;
+    padding: 130px max(var(--page-gutter), calc((100% - var(--content-width)) / 2)) 80px;
     background:
         linear-gradient(
             90deg,
@@ -132,7 +132,9 @@ body {
 }
 
 .btn-hero-primary,
-.btn-hero-whatsapp {
+.whatsapp-button,
+.product-catalog-page .equipment-action.whatsapp-button,
+.product-detail__actions .equipment-action.whatsapp-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -159,26 +161,60 @@ body {
     transform: translateY(-1px);
 }
 
+.whatsapp-button,
+.product-catalog-page .equipment-action.whatsapp-button,
+.product-detail__actions .equipment-action.whatsapp-button {
+    background-color: #25d366;
+    color: #0b1911;
+    border: 1.5px solid #25d366;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.2);
+}
+
 .btn-hero-whatsapp {
     background-color: rgba(16, 28, 48, 0.65);
     color: #ffffff;
-    border: 1.5px solid #25d366;
+    border-color: #25d366;
+    box-shadow: none;
     backdrop-filter: blur(6px);
+}
+
+.product-catalog-page .equipment-action.whatsapp-button {
+    flex: 1 1 0;
+}
+
+.whatsapp-button .whatsapp-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    color: #0b1911;
+    flex-shrink: 0;
+}
+
+.whatsapp-button:hover {
+    background-color: #20bd5a;
+    color: #0b1911;
+    border-color: #20bd5a;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
 }
 
 .btn-hero-whatsapp .whatsapp-icon {
     color: #25d366;
-    flex-shrink: 0;
 }
 
 .btn-hero-whatsapp:hover {
     background-color: #25d366;
     color: #0b1911;
+    border-color: #25d366;
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
 }
 
 .btn-hero-whatsapp:hover .whatsapp-icon {
+    color: #0b1911;
+}
+
+.whatsapp-button:hover .whatsapp-icon {
     color: #0b1911;
 }
 
@@ -676,7 +712,7 @@ body {
    OUR WORK
 ===================================================== */
 .work-section {
-    padding: 80px 0;
+    padding: 70px 0;
     background: var(--surface-light-alt);
     color: var(--text-dark);
     border-top: 1px solid var(--border-light);
@@ -695,39 +731,114 @@ body {
     color: var(--text-dark-muted);
 }
 
-.work-placeholder {
+.work-gallery {
     display: grid;
-    min-height: 280px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.work-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    background: var(--card-light);
+    box-shadow: 0 8px 24px rgba(16, 28, 48, 0.08);
+}
+
+.work-card--featured {
+    grid-column: span 2;
+}
+
+.work-card--featured:only-child {
+    grid-column: 1 / -1;
+}
+
+.work-card__media {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     place-items: center;
-    padding: 60px 24px;
+    overflow: hidden;
+    background: #0b1526;
+}
+
+.work-card__media--video {
+    aspect-ratio: auto;
+    min-height: 180px;
+}
+
+.work-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.work-card__media video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    background: #0b1526;
+}
+
+.work-card__content {
+    padding: 18px 20px;
+}
+
+.work-card__content h3 {
+    margin: 0 0 8px;
+    color: var(--text-dark);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.work-card__content p {
+    margin: 0;
+    color: var(--text-dark-muted);
+    line-height: 1.6;
+}
+
+.work-empty {
+    display: grid;
+    min-height: 220px;
+    place-items: center;
+    align-content: center;
+    padding: 40px 24px;
     border: 1px dashed #b0c2d8;
     border-radius: 14px;
     background: var(--card-light);
     text-align: center;
     color: var(--text-dark);
-    margin-bottom: 32px;
 }
 
-.work-placeholder h3 {
-    margin: 15px 0;
-}
-
-.work-placeholder p {
-    color: var(--text-dark-muted);
-}
-
-.play-icon {
-    display: inline-grid;
-    width: 65px;
-    height: 65px;
+.work-empty__icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
     place-items: center;
+    margin-bottom: 14px;
     border-radius: 50%;
     background: var(--blue);
     color: var(--white);
+    font-size: 20px;
+}
+
+.work-empty h3 {
+    margin: 0 0 8px;
+    color: var(--text-dark);
+}
+
+.work-empty p {
+    margin: 0;
+    color: var(--text-dark-muted);
 }
 
 .section-action {
-    margin-top: 35px;
+    margin-top: 28px;
     text-align: center;
 }
 
@@ -736,7 +847,7 @@ body {
 ===================================================== */
 
 .contact-cta {
-    padding: 80px 8%;
+    padding: 80px max(var(--page-gutter), calc((100% - var(--content-width)) / 2));
     background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
     text-align: center;
     color: var(--white);
@@ -751,6 +862,14 @@ body {
 .contact-cta p {
     margin-bottom: 28px;
     color: #d1dbea;
+}
+
+.contact-cta .hero-actions {
+    justify-content: center;
+}
+
+.contact-cta .hero-actions a {
+    min-height: 48px;
 }
 
 /* =====================================================
@@ -774,13 +893,19 @@ body {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0 0 8px;
     color: #aab8ca;
     font-size: 14px;
+    line-height: 1.4;
 }
 
 .breadcrumb-nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 2px;
     color: var(--blue-light);
     text-decoration: none;
 }
@@ -792,6 +917,7 @@ body {
 
 .breadcrumb-separator {
     color: #64748b;
+    flex: 0 0 auto;
 }
 
 .breadcrumb-current {
@@ -881,19 +1007,18 @@ body {
 }
 
 .service-detail-section .breadcrumb-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
     color: var(--text-dark-muted);
-    font-size: 14px;
 }
 
 .service-detail-section .breadcrumb-nav a {
     color: var(--blue);
     font-weight: 600;
-    text-decoration: none;
+}
+
+.breadcrumb-nav a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
 }
 
 @media (hover: hover) {
@@ -939,15 +1064,14 @@ body {
 }
 
 @media (max-width: 850px) {
+    .work-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .hero {
         height: 100vh;
         padding: 55px 5%;
         background-position: 75% center;
-    }
-
-    .site-container,
-    .nav-container {
-        width: 90%;
     }
 
     .home-page .navbar {
@@ -961,11 +1085,7 @@ body {
     }
 
     .service-detail-section {
-        padding: 20px 0 60px;
-        }
-
-    .service-detail-section .container {
-        width: 90%;
+        padding: 25px 0 60px;
     }
 
     .equipment-showcase__heading {
@@ -1001,6 +1121,29 @@ body {
         right: 0;
         margin: 0 auto;
         bottom: 1.35rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .work-gallery {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .work-card--featured {
+        grid-column: auto;
+    }
+
+    .work-card__media--video {
+        min-height: 150px;
+    }
+
+    .work-card__media video {
+        max-height: 65svh;
+    }
+
+    .work-card__content {
+        padding: 16px;
     }
 }
 
@@ -1200,21 +1343,25 @@ body {
         font-size: 15px;
     }
 
-    .service-detail-section .container {
-        width: calc(100% - 32px);
+    .service-detail-section {
+        padding: 25px 0 55px;
     }
 
-    .intro-section,
     .work-section {
-        padding: 60px 6%;
+        padding-block: 60px;
     }
 
     .contact-cta {
-        padding: 65px 6%;
+        padding-block: 65px;
     }
 
-    .service-detail-section {
-        padding: 45px 0 55px;
+    .contact-cta .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-cta .hero-actions a {
+        width: 100%;
     }
 
     
@@ -1233,11 +1380,6 @@ body {
 }
 
 @media (max-width: 480px) {
-    .equipment-showcase {
-        padding-right: 6%;
-        padding-left: 6%;
-    }
-
     .equipment-carousel .carousel-control-prev,
     .equipment-carousel .carousel-control-next {
         width: 2.5rem;
@@ -1280,7 +1422,7 @@ body {
 
     body.home-page .hero {
         margin-top: 0;
-        padding: 48px 5% 56px;
+        padding: 48px max(var(--page-gutter), calc((100% - var(--content-width)) / 2)) 56px;
         min-height: calc(100svh - 56px);
     }
 
@@ -1317,7 +1459,9 @@ body {
     }
 
     .btn-hero-primary,
-    .btn-hero-whatsapp {
+    .whatsapp-button,
+    .product-catalog-page .equipment-action.whatsapp-button,
+    .product-detail__actions .equipment-action.whatsapp-button {
         padding: 10px 14px;
         font-size: 0.85rem;
     }

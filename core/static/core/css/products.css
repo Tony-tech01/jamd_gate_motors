@@ -25,7 +25,7 @@ body.product-catalog-page {
 }
 
 .product-catalog-page .products-page {
-    width: min(1240px, 88%);
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
     margin-inline: auto;
     padding: 115px 0 85px;
 }
@@ -64,68 +64,75 @@ body.product-catalog-page {
     }
 }
 
-.product-catalog-page .equipment-action--whatsapp {
-    background: var(--equipment-navy);
-    color: var(--equipment-white);
-}
-
-@media (hover: hover) {
-    .product-catalog-page .equipment-action--whatsapp:hover {
-        background: var(--equipment-blue);
-        color: var(--equipment-white);
-    }
-}
-
-/* =====================================================
-   BREADCRUMB
-===================================================== */
-
-.product-catalog-page .site-breadcrumb {
+/* Shared breadcrumbs for catalog and product detail pages */
+.product-catalog-page .site-breadcrumb,
+.product-detail-page .site-breadcrumb {
     position: relative;
     z-index: 1;
-    margin: 0 0 30px;
+    margin: 0 0 8px;
     padding: 0;
     background: transparent;
     color: var(--equipment-muted);
     font-size: 0.9rem;
+    line-height: 1.4;
 }
 
-.product-catalog-page .site-breadcrumb ol {
+.product-catalog-page .site-breadcrumb ol,
+.product-detail-page .site-breadcrumb ol {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    column-gap: 8px;
+    row-gap: 2px;
+    min-height: 44px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.product-catalog-page .site-breadcrumb li {
+.product-catalog-page .site-breadcrumb li,
+.product-detail-page .site-breadcrumb li {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
 }
 
-.product-catalog-page .site-breadcrumb a {
+.product-catalog-page .site-breadcrumb a,
+.product-detail-page .site-breadcrumb a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 2px;
     color: var(--equipment-blue);
     font-weight: 600;
     text-decoration: none;
     transition: color 180ms ease;
 }
 
-.product-catalog-page .site-breadcrumb a:hover {
+.product-catalog-page .site-breadcrumb a:hover,
+.product-detail-page .site-breadcrumb a:hover {
     color: var(--equipment-navy);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.product-catalog-page .site-breadcrumb .breadcrumb-separator {
+.product-catalog-page .site-breadcrumb .breadcrumb-separator,
+.product-detail-page .site-breadcrumb .breadcrumb-separator {
     color: #94a3b8;
 }
 
-.product-catalog-page .site-breadcrumb [aria-current="page"] {
+.product-catalog-page .site-breadcrumb [aria-current="page"],
+.product-detail-page .site-breadcrumb [aria-current="page"] {
     color: var(--equipment-navy);
     font-weight: 700;
+}
+
+.product-catalog-page .site-breadcrumb a:focus-visible,
+.product-detail-page .site-breadcrumb a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--equipment-blue);
+    outline-offset: 2px;
 }
 
 /* =====================================================
@@ -134,17 +141,7 @@ body.product-catalog-page {
 
 .equipment-page-heading {
     max-width: 680px;
-    margin: 0 0 38px;
-}
-
-.equipment-page-heading .section-tag {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: var(--equipment-blue);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    margin: 0 0 28px;
 }
 
 .equipment-page-heading h1 {
@@ -407,7 +404,7 @@ body.product-catalog-page {
     padding-top: 14px;
 }
 
-.product-catalog-page .equipment-action {
+.product-catalog-page .equipment-action:not(.whatsapp-button) {
     display: inline-flex;
     flex: 1 1 0;
     min-height: 36px;
@@ -429,18 +426,8 @@ body.product-catalog-page {
         transform 180ms ease;
 }
 
-.product-catalog-page .equipment-action:hover {
+.product-catalog-page .equipment-action:not(.whatsapp-button):hover {
     transform: translateY(-2px);
-}
-
-.product-catalog-page .equipment-action--whatsapp {
-    background: var(--equipment-navy);
-    color: var(--equipment-white);
-}
-
-.product-catalog-page .equipment-action--whatsapp:hover {
-    background: var(--equipment-blue);
-    color: var(--equipment-white);
 }
 
 .product-catalog-page .equipment-action--email {
@@ -497,7 +484,6 @@ body.product-catalog-page {
 
 @media (max-width: 850px) {
     .product-catalog-page .products-page {
-        width: 90%;
         padding: 35px 0 55px;
     }
 }
@@ -513,10 +499,6 @@ body.product-catalog-page {
 
     .product-catalog-page .equipment-card__content {
         padding: 18px;
-    }
-
-    .product-catalog-page .site-breadcrumb {
-        margin-bottom: 25px;
     }
 
     .equipment-page-heading {
@@ -606,46 +588,6 @@ body.product-detail-page {
     padding: 115px 0 85px;
 }
 
-.product-detail-page .site-breadcrumb {
-    margin: 0 0 28px;
-    color: var(--equipment-muted);
-    font-size: 0.9rem;
-}
-
-.product-detail-page .site-breadcrumb ol {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.product-detail-page .site-breadcrumb li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.product-detail-page .site-breadcrumb a {
-    color: var(--equipment-blue);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-@media (hover: hover) {
-    .product-detail-page .site-breadcrumb a:hover {
-        color: var(--equipment-navy);
-        text-decoration: underline;
-    }
-}
-
-.product-detail-page .site-breadcrumb [aria-current="page"] {
-    color: var(--equipment-navy);
-    font-weight: 700;
-}
-
 .product-detail__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -712,7 +654,7 @@ body.product-detail-page {
     gap: 10px;
 }
 
-.product-detail__actions .equipment-action {
+.product-detail__actions .equipment-action:not(.whatsapp-button) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -733,18 +675,6 @@ body.product-detail-page {
 @media (hover: hover) {
     .product-detail__actions .equipment-action--quote:hover {
         background: var(--equipment-navy);
-        color: var(--equipment-white);
-    }
-}
-
-.product-detail__actions .equipment-action--whatsapp {
-    background: var(--equipment-navy);
-    color: var(--equipment-white);
-}
-
-@media (hover: hover) {
-    .product-detail__actions .equipment-action--whatsapp:hover {
-        background: var(--equipment-blue);
         color: var(--equipment-white);
     }
 }

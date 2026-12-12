@@ -36,12 +36,16 @@ JAM D Gate Motors
                 Request a Quote <span aria-hidden="true">&rarr;</span>
             </a>
 
-            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-hero-whatsapp">
+        <a href="https://wa.me/254114229942?text=Hello%2C%20I%E2%80%99m%20interested%20in%20your%20gate%20motor%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-success d-inline-flex align-items-center gap-2 whatsapp-button btn-hero-whatsapp">
                 <svg class="whatsapp-icon" viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true">
                     <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.2 28.8l6.564-1.72a12.74 12.74 0 0 0 6.24 1.62h.005c7.058 0 12.795-5.74 12.795-12.8 0-3.42-1.332-6.635-3.75-9.052A12.715 12.715 0 0 0 16.004 3.2zm0 23.34h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-3.895 1.02 1.04-3.796-.253-.402a10.604 10.604 0 0 1-1.628-5.65c0-5.864 4.772-10.636 10.64-10.636 2.84 0 5.51 1.107 7.518 3.116a10.568 10.568 0 0 1 3.114 7.522c0 5.865-4.772 10.638-10.634 10.638zm5.836-7.968c-.32-.16-1.892-.934-2.185-1.04-.293-.107-.506-.16-.72.16-.213.32-.826 1.04-1.013 1.254-.186.213-.373.24-.693.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.895-1.778-2.215-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.187.213-.32.32-.533.106-.214.053-.4-.027-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.613-.01c-.213 0-.56.08-.853.4-.293.32-1.12 1.094-1.12 2.668 0 1.573 1.146 3.094 1.306 3.307.16.214 2.256 3.445 5.465 4.83.763.33 1.36.527 1.824.674.766.244 1.464.21 2.015.127.615-.092 1.892-.773 2.158-1.52.267-.747.267-1.387.187-1.52-.08-.134-.293-.214-.613-.374z"/>
                 </svg>
                 <span>WhatsApp Us</span>
-            </a>
+        </a>
+
         </div>
 
     </div>
@@ -247,35 +251,46 @@ JAM D Gate Motors
 <section class="work-section" id="work">
     <div class="site-container">
         <div class="section-header">
-        <span class="section-tag">OUR WORK</span>
-
-        <h2>See Gate Automation in Action</h2>
-
-        <p>
-            Explore installation photographs and videos
-            showcasing the work of JAM D Gate Motors.
-        </p>
-    </div>
-
-    <div class="work-placeholder">
-        <div>
-            <span class="play-icon">▶</span>
-            <h3>Installation Gallery</h3>
-            <p>
-                Installation photographs and demonstration
-                videos will be featured here.
-            </p>
+            <h2>OUR WORK</h2>
+            <p>Real installations and gate automation projects from the JAM D team.</p>
         </div>
-    </div>
 
-    <div class="section-action">
-        <a href="/projects/" class="btn-primary">
-            Explore Our Work →
-        </a>
+        {% if work_media %}
+            <div class="work-gallery">
+                {% for item in work_media %}
+                    <article class="work-card{% if forloop.first %} work-card--featured{% endif %}">
+                        <div class="work-card__media{% if item.media_type == "video" %} work-card__media--video{% endif %}">
+                            {% if item.media_type == "video" %}
+                                <video controls playsinline preload="metadata" loading="lazy"
+                                       {% if item.poster %}poster="{{ item.poster.url }}"{% endif %}
+                                       aria-label="{{ item.title|default:'Gate automation video' }}">
+                                    <source src="{{ item.video.url }}" type="{{ item.video_mime_type }}">
+                                    {% if item.captions %}
+                                        <track kind="captions" src="{{ item.captions.url }}" srclang="en" label="English">
+                                    {% endif %}
+                                    Your browser does not support the video element.
+                                </video>
+                            {% elif item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.alt_text }}" loading="lazy">
+                            {% endif %}
+                        </div>
+                        {% if item.title or item.caption %}
+                            <div class="work-card__content">
+                                {% if item.title %}<h3>{{ item.title }}</h3>{% endif %}
+                                {% if item.caption %}<p>{{ item.caption }}</p>{% endif %}
+                            </div>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="work-empty">
+                <span class="work-empty__icon" aria-hidden="true">&#9654;</span>
+                <h3>Our latest work is coming soon</h3>
+                <p>Check back soon to see our gate automation installations.</p>
+            </div>
+        {% endif %}
     </div>
-    </div>
-    
-
 </section>
 
 <section class="contact-cta" id="contact">
@@ -294,8 +309,8 @@ JAM D Gate Motors
 
     <div class="hero-actions">
 
-        <a href="/contact/#quote" class="btn-primary">
-            Request a Quote
+        <a href="{% url 'enquiry' %}" class="btn-primary">
+            Request a Quote <span aria-hidden="true">&rarr;</span>
         </a>
 
         <a href="tel:+254717340000" class="btn-outline">

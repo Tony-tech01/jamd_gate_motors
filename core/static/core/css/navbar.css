@@ -30,8 +30,7 @@
 }
 
 .nav-container {
-    width: 84%;
-    max-width: 1400px;
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
     min-height: 50px;
     margin: 0 auto;
     display: flex;
@@ -178,7 +177,6 @@
     }
 
     .nav-container {
-        width: 90%;
         min-height: 48px;
         flex-wrap: wrap;
     }

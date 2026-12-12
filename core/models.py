@@ -1,5 +1,7 @@
 ﻿from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 from django.db import models
+import mimetypes
 from django.utils.text import slugify
 
 
@@ -95,6 +97,77 @@ class Service(TimestampedModel):
 
     def __str__(self):
         return self.title
+
+
+class GalleryItem(TimestampedModel):
+    class MediaType(models.TextChoices):
+        IMAGE = "image", "Photo"
+        VIDEO = "video", "Video"
+
+    media_type = models.CharField(max_length=10, choices=MediaType.choices)
+    title = models.CharField(max_length=160, blank=True)
+    caption = models.CharField(max_length=220, blank=True)
+    image = models.ImageField(upload_to="work/images/", blank=True)
+    video = models.FileField(
+        upload_to="work/videos/",
+        blank=True,
+        validators=[FileExtensionValidator(["mp4", "webm"])],
+        help_text="Use an optimized MP4 or WebM file.",
+    )
+    poster = models.ImageField(
+        upload_to="work/posters/",
+        blank=True,
+        help_text="Optional, recommended preview image shown before a video plays.",
+    )
+    captions = models.FileField(
+        upload_to="work/captions/",
+        blank=True,
+        validators=[FileExtensionValidator(["vtt"])],
+        help_text="Optional WebVTT captions file.",
+    )
+    alt_text = models.CharField(
+        max_length=220,
+        blank=True,
+        help_text="Describe the photo for visitors using screen readers.",
+    )
+    is_published = models.BooleanField(
+        default=True,
+        help_text="Uncheck to keep this item hidden from the homepage gallery.",
+    )
+    is_featured = models.BooleanField(default=False)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ("-is_featured", "display_order", "id")
+        verbose_name = "gallery item"
+        verbose_name_plural = "gallery items"
+
+    def clean(self):
+        super().clean()
+        errors = {}
+
+        if self.media_type == self.MediaType.IMAGE:
+            if not self.image:
+                errors["image"] = "Choose an image for photo media."
+            if self.video:
+                errors["video"] = "Photo media cannot also include a video."
+            if not self.alt_text:
+                errors["alt_text"] = "Add a short description for the photo."
+        elif self.media_type == self.MediaType.VIDEO:
+            if not self.video:
+                errors["video"] = "Choose a video file."
+            if self.image:
+                errors["image"] = "Video media cannot also include a photo."
+
+        if errors:
+            raise ValidationError(errors)
+
+    @property
+    def video_mime_type(self):
+        return mimetypes.guess_type(self.video.name)[0] or "video/mp4"
+
+    def __str__(self):
+        return self.title or self.get_media_type_display()
 
 
 class ServiceRequest(TimestampedModel):

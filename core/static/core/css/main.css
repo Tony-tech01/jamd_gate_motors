@@ -20,7 +20,7 @@
     transform: translateY(-1px);
 }
 
-/* Primary CTA (Request a Quote / Service) */
+ /* Primary CTA (Request a Quote / Service) */
 .btn-primary {
     background-color: #0088ff;
     color: #ffffff;
@@ -55,7 +55,6 @@
     color: #0b1911;
 }
 
-/* Optional Compact Size (e.g., for Navbar or Cards) */
 .btn-sm {
     padding: 8px 16px;
     font-size: 0.85rem;

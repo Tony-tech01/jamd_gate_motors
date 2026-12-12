@@ -52,8 +52,63 @@
 }
 
 .footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     font-size: 14px;
     line-height: 1.6;
+}
+
+.footer-contact-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin-top: 2px;
+    color: var(--blue-light);
+}
+
+.footer-contact-icon--whatsapp {
+    color: #25d366;
+}
+
+.footer-contact-list li > div {
+    min-width: 0;
+}
+
+.footer-col .footer-location-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: rgba(21, 148, 255, 0.1);
+    color: var(--blue-light);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.footer-location-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.footer-location-link:focus-visible {
+    outline: 2px solid var(--blue-light);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .footer-col .footer-location-link:hover {
+        border-color: var(--blue-light);
+        background: var(--blue);
+        color: var(--white);
+    }
 }
 
 .footer-contact-list span {

@@ -6,6 +6,7 @@ from django.urls import reverse
 
 from .models import Product, Service, Enquiry, ServiceRequest, GalleryItem
 from .forms import EnquiryForm, ServiceRequestForm
+from .notifications import notify_new_enquiry, notify_new_service_request
 
 def home(request):
     active_products = Product.objects.filter(is_active=True)
@@ -84,16 +85,6 @@ def product_detail(request, slug):
         {"product": product}
     )
 
-# def services(request):
-#     service_list = Service.objects.filter(is_active=True)
-
-#     return render(
-#         request,
-#         "core/services.html",
-#         {"services": service_list}
-#     )
-
-
 def service_detail(request, slug):
     service = get_object_or_404(
         Service,
@@ -138,6 +129,10 @@ def enquiry_create(request):
                 enquiry.service = selected_service
                 enquiry.enquiry_type = Enquiry.EnquiryType.QUOTATION
             enquiry.save()
+            admin_url = request.build_absolute_uri(
+                reverse("admin:core_enquiry_change", args=[enquiry.pk])
+            )
+            notify_new_enquiry(enquiry, admin_url)
 
             messages.success(
                 request,
@@ -187,6 +182,10 @@ def service_request_create(request):
             if selected_service:
                 service_request.service = selected_service
             service_request.save()
+            admin_url = request.build_absolute_uri(
+                reverse("admin:core_servicerequest_change", args=[service_request.pk])
+            )
+            notify_new_service_request(service_request, admin_url)
 
             messages.success(
                 request,

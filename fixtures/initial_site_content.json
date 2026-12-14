@@ -1,0 +1,514 @@
+[
+{
+  "model": "core.product",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-03T22:04:44.892Z",
+    "updated_at": "2026-12-13T11:42:51.734Z",
+    "name": "D3 SMART",
+    "slug": "d3-smart",
+    "category": "gate_motors",
+    "description": "The Centurion D3 Smart is a compact, 12V battery-driven sliding gate motor made for residential sliding gates weighing up to 300 kg. It combines fast opening speeds (up to 24 m/min), smart app setup and control, and built-in power outage backup.",
+    "image": "products/d3_ahebya.webp",
+    "featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "core.product",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-04T10:46:05.868Z",
+    "updated_at": "2026-12-13T11:52:02.283Z",
+    "name": "D5 SMART",
+    "slug": "d5-smart",
+    "category": "gate_motors",
+    "description": "The Centurion D5 Smart (also associated with the D5-Evo Smart line) is a residential and light-industrial sliding gate motor for gates weighing up to 500 kg. It features smartphone setup and diagnostics, an onboard multichannel receiver, and battery backup for power outages.",
+    "image": "products/D5_r9fsxz.webp",
+    "featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "name": "Application",
+    "value": "Domestic",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "name": "Max Gate Mass",
+    "value": "300 kg",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 3,
+  "fields": {
+    "product": 1,
+    "name": "Max Gate Length",
+    "value": "10m",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 4,
+  "fields": {
+    "product": 1,
+    "name": "Gate Speed (Max / Rated",
+    "value": "Up to 24 m/min / 21 m/min",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 5,
+  "fields": {
+    "product": 1,
+    "name": "Push Force (Start / Rated)",
+    "value": "18 kgf / 12 kgf",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 6,
+  "fields": {
+    "product": 1,
+    "name": "Motor Voltage",
+    "value": "12V DC",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 7,
+  "fields": {
+    "product": 1,
+    "name": "Standard Battery Backup",
+    "value": "1 × 12V 7Ah / 7.2Ah",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 8,
+  "fields": {
+    "product": 1,
+    "name": "Mains Input Voltage",
+    "value": "110V–240V AC 50/60Hz",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 9,
+  "fields": {
+    "product": 1,
+    "name": "Battery Charger Output",
+    "value": "1.8A @ 14.3V (28W)",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 10,
+  "fields": {
+    "product": 1,
+    "name": "Motor Current (Rated Load)",
+    "value": "11A",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 11,
+  "fields": {
+    "product": 1,
+    "name": "Max Operations / Day",
+    "value": "20",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 12,
+  "fields": {
+    "product": 1,
+    "name": "Duty Cycle (Mains Present)",
+    "value": "25%",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 13,
+  "fields": {
+    "product": 1,
+    "name": "Drive Pinion",
+    "value": "Nylon",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 14,
+  "fields": {
+    "product": 1,
+    "name": "Onboard Receiver",
+    "value": "433.92 MHz NOVA (1,500 remotes)",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 15,
+  "fields": {
+    "product": 1,
+    "name": "IP Rating",
+    "value": "IP55",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 16,
+  "fields": {
+    "product": 2,
+    "name": "Application",
+    "value": "Residential / Light-Industrial",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 17,
+  "fields": {
+    "product": 2,
+    "name": "Max Gate Mass",
+    "value": "500 KG",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 18,
+  "fields": {
+    "product": 2,
+    "name": "Max Gate Length",
+    "value": "20 m",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 19,
+  "fields": {
+    "product": 2,
+    "name": "Gate Speed (Max / Rated",
+    "value": "Up to 24 m/min / 19 m/min",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 20,
+  "fields": {
+    "product": 2,
+    "name": "Push Force (Start / Rated)",
+    "value": "30 kgf / 17 kgf",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 21,
+  "fields": {
+    "product": 2,
+    "name": "Motor Voltage",
+    "value": "12V DC",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 22,
+  "fields": {
+    "product": 2,
+    "name": "Standard Battery Backup",
+    "value": "1 × 12V 7Ah / 7.2Ah",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 23,
+  "fields": {
+    "product": 2,
+    "name": "Mains Input Voltage",
+    "value": "110V–240V AC 50/60Hz",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 24,
+  "fields": {
+    "product": 2,
+    "name": "Battery Charger Output",
+    "value": "1.8A @ 14.3V (28W)",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 25,
+  "fields": {
+    "product": 2,
+    "name": "Motor Current (Rated Load)",
+    "value": "15A",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 26,
+  "fields": {
+    "product": 2,
+    "name": "Max Operations / Day",
+    "value": "150",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 27,
+  "fields": {
+    "product": 2,
+    "name": "Duty Cycle (Mains Present)",
+    "value": "50%",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 28,
+  "fields": {
+    "product": 2,
+    "name": "Drive Pinion",
+    "value": "17T Steel (Module 4)",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 29,
+  "fields": {
+    "product": 2,
+    "name": "Onboard Receiver",
+    "value": "433.92 MHz NOVA (1,500 remotes)",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.productspecification",
+  "pk": 30,
+  "fields": {
+    "product": 2,
+    "name": "IP Rating",
+    "value": "IP55",
+    "display_order": 0,
+    "source_url": "",
+    "notes": ""
+  }
+},
+{
+  "model": "core.service",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-04T08:36:29.415Z",
+    "updated_at": "2026-12-04T08:36:29.415Z",
+    "title": "Gate Automation",
+    "slug": "gate-automation",
+    "description": "Automate your sliding or swing gate with a Centurion motor engineered for durability, precision, and effortless daily use. ⁠ Our range spans lightweight residential units to heavy-duty industrial operators handling gates up to 2,000 kg. ⁠\r\n\r\nEvery motor features intelligent speed control for rapid, smooth operation, sensitive electronic collision sensing with auto-reverse, and soft-start/slow-stop mechanics that reduce wear and extend component life. All SMART+ models include integrated Wi-Fi and Bluetooth connectivity, a 1,500-remote NOVA receiver with rolling code encryption, and 12 V battery backup for uninterrupted operation during power outages. ⁠",
+    "image": "services/automated_gate_fkvhkl.webp",
+    "featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "core.service",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-04T08:40:35.533Z",
+    "updated_at": "2026-12-13T14:01:56.194Z",
+    "title": "Service & Support",
+    "slug": "support",
+    "description": "The SMΔRT+ platform is built into every connected Centurion motor at no extra charge, giving you full remote access, control, and live system visibility from anywhere in the world.\r\n\r\nThree apps, one ecosystem:\r\n\r\nMyCentsys – The homeowner's master app. Manage users and remotes, operate the gate, and securely authorise your installer for remote support sessions.\r\nMyCentsys Remote – Everyday control for family or staff. One-tap open/close from your phone or car infotainment system (within BLE range), live status, push notifications, and energy-saving options.\r\nMyCentsys Pro – Built for installers. Configure all operator settings wirelessly, run step-by-step setup wizards, perform over-the-air firmware updates, view detailed diagnostics and event logs in real time, and manage NOVA transmitters remotely.",
+    "image": "services/smart_control_r4iawr.jpg",
+    "featured": false,
+    "is_active": true
+  }
+},
+{
+  "model": "core.service",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-04T10:40:44.360Z",
+    "updated_at": "2026-12-04T10:40:44.360Z",
+    "title": "Electric fencing",
+    "slug": "electric-fencing",
+    "description": "Electric fencing solutions, including the installation, repair and maintenance services the client provides.",
+    "image": "services/electric_fence_fsyrne.webp",
+    "featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "core.galleryitem",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-12T16:55:38.305Z",
+    "updated_at": "2026-12-12T16:58:46.422Z",
+    "media_type": "video",
+    "title": "Finished Product",
+    "caption": "you are just a click away from automating your gate",
+    "image": "",
+    "image_position": "bottom",
+    "video": "work/videos/VID-20261124-WA00031_vb8mlr.mp4",
+    "poster": "",
+    "captions": "",
+    "alt_text": "This is a video illustrating a completed gate automation",
+    "is_published": true,
+    "is_featured": true,
+    "display_order": 0
+  }
+},
+{
+  "model": "core.galleryitem",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-13T11:11:30.812Z",
+    "updated_at": "2026-12-13T13:40:10.389Z",
+    "media_type": "image",
+    "title": "Automated Swing Gate",
+    "caption": "You are just a click away from automating your gate",
+    "image": "work/images/swing_nsATnTG_kalwrj.jpg",
+    "image_position": "bottom",
+    "video": "",
+    "poster": "",
+    "captions": "",
+    "alt_text": "A photo of a automated swing gate",
+    "is_published": true,
+    "is_featured": true,
+    "display_order": 0
+  }
+},
+{
+  "model": "core.galleryitem",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-13T11:13:04.559Z",
+    "updated_at": "2026-12-13T11:13:04.559Z",
+    "media_type": "image",
+    "title": "Automated Swing Gate",
+    "caption": "you are just a click away from automating your gate",
+    "image": "work/images/swing_2_cLgiJjx_djfc5k.jpg",
+    "image_position": "center",
+    "video": "",
+    "poster": "",
+    "captions": "",
+    "alt_text": "A photo of a automated swing gate",
+    "is_published": true,
+    "is_featured": false,
+    "display_order": 0
+  }
+},
+{
+  "model": "core.galleryitem",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-13T11:13:43.392Z",
+    "updated_at": "2026-12-13T11:13:43.392Z",
+    "media_type": "image",
+    "title": "Automated Swing Gate",
+    "caption": "you are just a click away from automating your gate",
+    "image": "work/images/swing_1_sPgwXuN_i7gsep.jpg",
+    "image_position": "center",
+    "video": "",
+    "poster": "",
+    "captions": "",
+    "alt_text": "A photo of a automated swing gate",
+    "is_published": true,
+    "is_featured": true,
+    "display_order": 0
+  }
+}
+]

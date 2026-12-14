@@ -8,7 +8,8 @@
 .footer-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-    gap: 40px;
+    row-gap: 44px;
+    column-gap: 40px;
     padding-bottom: 44px;
     border-bottom: 1px solid var(--border);
 }
@@ -126,6 +127,24 @@
     font-size: 13px;
 }
 
+.footer-slogan {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 0;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.footer-slogan .dot {
+    color: #0088ff;
+    font-size: 1.1em;
+}
+
 .footer-bottom p {
     margin: 0;
 }
@@ -150,11 +169,16 @@
 
     .footer-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        row-gap: 44px;
+        column-gap: 28px;
     }
 
     .footer-bottom {
         flex-direction: column;
         text-align: center;
+    }
+
+    .footer-slogan {
+        font-size: 13px;
     }
 }

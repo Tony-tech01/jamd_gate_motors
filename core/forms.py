@@ -139,7 +139,6 @@ class ServiceRequestForm(CustomerValidationMixin, forms.ModelForm):
             "customer_name",
             "phone",
             "service",
-            "product",
             "location",
             "description",
         ]
@@ -162,10 +161,6 @@ class ServiceRequestForm(CustomerValidationMixin, forms.ModelForm):
                 "class": "form-control",
             }),
 
-            "product": forms.Select(attrs={
-                "class": "form-control",
-            }),
-
             "location": forms.TextInput(attrs={
                 "placeholder": "Where is the installation located?",
                 "class": "form-control",
@@ -184,12 +179,6 @@ class ServiceRequestForm(CustomerValidationMixin, forms.ModelForm):
         self.fields["service"].queryset = Service.objects.filter(
             is_active=True
         )
-
-        self.fields["product"].queryset = Product.objects.filter(
-            is_active=True
-        )
-
-        self.fields["product"].required = False
 
     def clean_description(self):
         description = self.cleaned_data["description"].strip()

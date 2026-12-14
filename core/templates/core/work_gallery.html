@@ -1,18 +1,21 @@
 {% extends "core/main.html" %}
 {% load static %}
 
-{% block title %}Our Work | JAM D Gate Motors{% endblock %}
+{% block title %}Gallery | JAM D Gate Motors{% endblock %}
 {% block body_class %}inner-page work-gallery-page-body{% endblock %}
 
 {% block content %}
 <main class="work-gallery-page">
     <div class="site-container">
-        <a class="work-gallery-back" href="{% url 'home' %}#work">
-            <span aria-hidden="true">&larr;</span> Back to home
-        </a>
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <a href="{% url 'home' %}#work">Our Work</a>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" aria-current="page">Gallery</span>
+        </nav>
 
         <header class="work-gallery-heading">
-            <span class="section-tag">OUR WORK</span>
             <h1>Gate automation in action</h1>
             <p>Installations, details, and projects from the JAM D team.</p>
         </header>

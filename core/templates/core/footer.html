@@ -37,10 +37,11 @@
             <div class="footer-col">
                 <h4>Services</h4>
                 <ul>
-                    <li><a href="{% url 'service_request' %}">Gate Motor Installation</a></li>
-                    <li><a href="{% url 'service_request' %}">Repairs &amp; Maintenance</a></li>
-                    <li><a href="{% url 'service_request' %}">Electric Fencing</a></li>
-                    <li><a href="{% url 'service_request' %}">Access Control Systems</a></li>
+                    {% for service in footer_services %}
+                    <li><a href="{% url 'service_request' %}?service={{ service.slug }}">{{ service.title }}</a></li>
+                    {% empty %}
+                    <li><a href="{% url 'service_request' %}">Request a Service</a></li>
+                    {% endfor %}
                 </ul>
             </div>
 
@@ -85,6 +86,7 @@
                     </li>
                 </ul>
             </div>
+            <p class="footer-slogan">Your Security <span class="dot" aria-hidden="true">&bull;</span> Our Priority</p>
 
         </div>
 

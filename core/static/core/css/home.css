@@ -58,6 +58,7 @@ body {
     position: relative;
     display: flex;
     height: 100vh;
+    justify-content: center;
     align-items: center;
     overflow: hidden;
     padding: 130px max(var(--page-gutter), calc((100% - var(--content-width)) / 2)) 80px;
@@ -75,6 +76,8 @@ body {
     position: relative;
     z-index: 2;
     max-width: 650px;
+    margin-inline: auto;
+    text-align: center;
 }
 
 .hero-title {
@@ -87,7 +90,7 @@ body {
 
 .hero-title-top {
     display: block;
-    color: #ffffff;
+    color: #ffffff !important;
     font-size: clamp(2rem, 5.5vw, 3.6rem);
 }
 
@@ -102,6 +105,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     margin: 0 0 16px;
     font-size: clamp(0.78rem, 2.4vw, 0.95rem);
@@ -118,7 +122,7 @@ body {
 
 .hero-subtitle {
     max-width: 540px;
-    margin: 0 0 26px;
+    margin: 0 auto 26px;
     color: #cbd5e1;
     font-size: clamp(0.95rem, 2.2vw, 1.08rem);
     line-height: 1.6;
@@ -128,6 +132,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 12px;
 }
 
@@ -530,15 +535,17 @@ body {
 
 .equipment-showcase__heading {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
     gap: 2rem;
     margin-bottom: 2rem;
+    text-align: center;
 }
 
 .equipment-showcase__heading h2 {
     max-width: 45rem;
     margin: 0.5rem 0;
+    margin-inline: auto;
     color: var(--white);
     font-size: clamp(2rem, 4vw, 3.2rem);
     font-weight: 750;
@@ -547,13 +554,14 @@ body {
 
 .equipment-showcase__heading p {
     max-width: 42rem;
-    margin-bottom: 0;
+    margin: 0 auto;
     color: var(--muted);
     line-height: 1.7;
 }
 
 .equipment-showcase__all {
     flex: 0 0 auto;
+    text-align: center;
     color: var(--blue-light);
     font-weight: 700;
     text-decoration: none;
@@ -606,9 +614,10 @@ body {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     padding: clamp(2rem, 5vw, 4rem);
+    text-align: center;
     color: var(--white);
 }
 
@@ -862,6 +871,20 @@ body {
     color: var(--text-dark);
 }
 
+.work-gallery-page .breadcrumb-nav {
+    color: var(--text-dark-muted);
+}
+
+.work-gallery-page .breadcrumb-nav a {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.work-gallery-page .breadcrumb-current {
+    color: var(--navy);
+    font-weight: 700;
+}
+
 .work-gallery-back {
     display: inline-flex;
     min-height: 44px;
@@ -1089,9 +1112,11 @@ body {
 }
 
 @media (hover: hover) {
-    .service-detail-section .breadcrumb-nav a:hover {
+    .service-detail-section .breadcrumb-nav a:hover,
+    .work-gallery-page .breadcrumb-nav a:hover {
         color: var(--navy);
         text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }
 
@@ -1504,7 +1529,7 @@ body {
     .hero .hero-title {
         width: 100%;
         text-align: center;
-        margin-top: -32px;
+        margin-top: 0;
         margin-bottom: 24px;
     }
 

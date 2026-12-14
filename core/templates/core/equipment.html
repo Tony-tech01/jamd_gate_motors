@@ -53,9 +53,9 @@
             </a>
 
             <div class="equipment-card__content">
-                <span class="equipment-card__category">
+                <!-- <span class="equipment-card__category">
                     {{ product.get_category_display }}
-                </span>
+                </span> -->
 
                 <h2>
                     <a href="{% url 'product_detail' product.slug %}" class="equipment-card__title-link">
@@ -72,7 +72,7 @@
                 </p>
                 {% endif %}
 
-                {% with specifications=product.specifications.all %}
+                <!-- {% with specifications=product.specifications.all %}
                 {% if specifications %}
                 <details class="equipment-specifications">
                     <summary>Technical specifications</summary>
@@ -96,7 +96,7 @@
                     </dl>
                 </details>
                 {% endif %}
-                {% endwith %}
+                {% endwith %} -->
 
                 <div class="equipment-card__actions">
                     <a class="equipment-action equipment-action--quote"

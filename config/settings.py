@@ -49,6 +49,8 @@ if RENDER_EXTERNAL_HOSTNAME:
 
 # Application definition
 
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -58,6 +60,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'core'
 ]
+if RESEND_API_KEY:
+    INSTALLED_APPS.append("anymail")
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -178,7 +182,12 @@ JAM_D_CONTACT_EMAIL = "mwendanth@gmail.com"
 
 # Outgoing mail is configured through environment variables so credentials
 # remain outside the repository and can differ between local and Render.
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = (
+    "anymail.backends.resend.EmailBackend"
+    if RESEND_API_KEY
+    else "django.core.mail.backends.smtp.EmailBackend"
+)
+ANYMAIL = {"RESEND_API_KEY": RESEND_API_KEY} if RESEND_API_KEY else {}
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True").strip().lower() in {
@@ -194,9 +203,9 @@ EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "False").strip().lower() in {
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "10"))
-DEFAULT_FROM_EMAIL = os.environ.get(
-    "DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "webmaster@localhost"
-)
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "").strip()
+if not DEFAULT_FROM_EMAIL:
+    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or "webmaster@localhost"
 ENQUIRY_NOTIFICATION_EMAIL = os.environ.get(
     "ENQUIRY_NOTIFICATION_EMAIL", JAM_D_CONTACT_EMAIL
 ).strip()

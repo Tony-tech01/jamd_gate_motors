@@ -156,7 +156,6 @@ JAM D Gate Motors
     <div class="site-container">   
         <div class="equipment-showcase__heading">
         <div>
-            <!-- <span class="section-tag">EQUIPMENT & PRODUCTS</span> -->
             <h2>Explore JAM D equipment</h2>
             <p>
                 Browse gate motors, electric-fencing equipment, and other
@@ -202,11 +201,8 @@ JAM D Gate Motors
                             </div>
 
                             <div class="featured-equipment__content">
-                                <span class="featured-equipment__category">
-                                    {{ product.get_category_display }}
-                                </span>
                                 <h3>{{ product.name }}</h3>
-                                <p>{{ product.description|truncatewords:32 }}</p>
+                                <p>{{ product.description|truncatewords:18 }}</p>
                                 <a
                                     href="{% url 'product_detail' product.slug %}"
                                     class="btn-primary"
@@ -339,13 +335,15 @@ JAM D Gate Motors
 document.addEventListener("DOMContentLoaded", function () {
     const btn = document.getElementById("serviceDropdownBtn");
     const menu = document.getElementById("serviceDropdownMenu");
-    if (!btn || !menu) return;
 
-    btn.addEventListener("click", function () {
-        const isOpen = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", String(!isOpen));
-        menu.hidden = isOpen;
-    });
+    if (btn && menu) {
+        btn.addEventListener("click", function () {
+            const isOpen = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!isOpen));
+            menu.hidden = isOpen;
+        });
+    }
+
 });
 </script>
 {% endblock %}

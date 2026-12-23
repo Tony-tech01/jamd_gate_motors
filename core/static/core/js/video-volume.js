@@ -1,7 +1,7 @@
 (() => {
     function addVolumeControl(video, index) {
         const parent = video.parentElement;
-        if (!parent || video.dataset.volumeControlReady === "true") return;
+        if (!parent || !video.controls || video.dataset.volumeControlReady === "true") return;
 
         video.dataset.volumeControlReady = "true";
 
@@ -58,6 +58,11 @@
         });
 
         video.addEventListener("volumechange", updateVolume);
+        const mediaFrame = video.closest(".work-card__media--video");
+        video.addEventListener("play", () => mediaFrame?.classList.add("is-playing"));
+        ["pause", "ended"].forEach((eventName) => {
+            video.addEventListener(eventName, () => mediaFrame?.classList.remove("is-playing"));
+        });
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape" && !panel.hidden) {
                 panel.hidden = true;

@@ -253,8 +253,10 @@ JAM D Gate Motors
 
         {% if featured_work_video %}
             <article class="work-card work-card--featured work-card--home-video">
-                <div class="work-card__media work-card__media--video">
-                    <video controls playsinline preload="metadata" loading="lazy"
+                <div class="work-card__media work-card__media--video" role="button" tabindex="0"
+                     data-video-open="true"
+                     aria-label="Play {{ featured_work_video.title|default:'gate automation video' }} full size">
+                    <video playsinline preload="metadata" loading="lazy"
                            {% if featured_work_video.poster %}poster="{{ featured_work_video.poster.url }}"{% endif %}
                            aria-label="{{ featured_work_video.title|default:'Gate automation video' }}">
                         <source src="{{ featured_work_video.video.url }}" type="{{ featured_work_video.video_mime_type }}">
@@ -288,6 +290,11 @@ JAM D Gate Motors
         {% endif %}
     </div>
 </section>
+
+<dialog class="work-media-viewer" aria-label="Full size featured video">
+    <button class="work-media-viewer__close" type="button" aria-label="Close full size view">&times;</button>
+    <div class="work-media-viewer__content"></div>
+</dialog>
 
 <section class="contact-cta" id="contact">
 
@@ -346,4 +353,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+<script src="{% static 'core/js/work-gallery.js' %}"></script>
 {% endblock %}

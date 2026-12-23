@@ -25,8 +25,10 @@
                 {% for item in gallery_items %}
                     <article class="work-card{% if forloop.first %} work-card--featured{% endif %}">
                         {% if item.media_type == "video" %}
-                            <div class="work-card__media work-card__media--video">
-                                <video controls playsinline preload="metadata" loading="lazy"
+                            <div class="work-card__media work-card__media--video" role="button" tabindex="0"
+                                 data-video-open="true"
+                                 aria-label="Play {{ item.title|default:'gate automation video' }} full size">
+                                <video playsinline preload="metadata" loading="lazy"
                                        {% if item.poster %}poster="{{ item.poster.url }}"{% endif %}
                                        aria-label="{{ item.title|default:'Gate automation video' }}">
                                     <source src="{{ item.video.url }}" type="{{ item.video_mime_type }}">
@@ -39,6 +41,9 @@
                         {% elif item.image %}
                             <div class="work-card__media work-card__media--image-{{ item.image_position }}">
                                 <img src="{{ item.image.url }}" alt="{{ item.alt_text }}" loading="lazy">
+                                <button class="work-media-open" type="button" data-gallery-open="image"
+                                        data-src="{{ item.image.url }}" data-alt="{{ item.alt_text }}"
+                                        aria-label="View photo full size">⛶ View full size</button>
                             </div>
                         {% endif %}
 
@@ -59,4 +64,12 @@
         {% endif %}
     </div>
 </main>
+<dialog class="work-media-viewer" aria-label="Full size gallery media">
+    <button class="work-media-viewer__close" type="button" aria-label="Close full size view">&times;</button>
+    <div class="work-media-viewer__content"></div>
+</dialog>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'core/js/work-gallery.js' %}"></script>
 {% endblock %}
